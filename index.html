@@ -140,55 +140,63 @@
     </nav>
 
     <!-- ========================================================= -->
-    <!-- MODE 1: BRÜTTEN NETE INPUT CARD                           -->
+    <!-- MODE 1: BRÜTTEN NETE (GROSS TO NET)                       -->
     <!-- ========================================================= -->
-    <section id="panelGrossToNet" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-5">
-      <div>
-        <label for="inputGrossSalary" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-          Aylık Brüt Maaş (TL)
-        </label>
-        <div class="relative">
-          <input id="inputGrossSalary" type="text" inputmode="decimal" value=""
-            class="w-full h-14 pl-4 pr-12 text-2xl sm:text-3xl font-bold tabular-nums rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-            placeholder="Brüt maaş girin..." />
-          <span class="absolute right-4 top-1/2 -translate-y-1/2 text-lg font-bold text-slate-400 dark:text-slate-500 pointer-events-none">₺</span>
+    <section id="panelGrossToNet" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4 shadow-sm">
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="inputGrossSalary" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
+            Aylık Brüt Maaş (TL)
+          </label>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-gross-preset="100000"
+              class="preset-gross px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 dark:bg-slate-800 dark:hover:bg-blue-900/40 dark:hover:text-blue-300 text-slate-600 dark:text-slate-300 transition tabular-nums">
+              100.000 ₺
+            </button>
+            <button type="button" data-gross-preset="150000"
+              class="preset-gross px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 dark:bg-slate-800 dark:hover:bg-blue-900/40 dark:hover:text-blue-300 text-slate-600 dark:text-slate-300 transition tabular-nums">
+              150.000 ₺
+            </button>
+            <button type="button" data-gross-preset="200000"
+              class="preset-gross px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 dark:bg-slate-800 dark:hover:bg-blue-900/40 dark:hover:text-blue-300 text-slate-600 dark:text-slate-300 transition tabular-nums">
+              200.000 ₺
+            </button>
+          </div>
         </div>
 
-        <!-- Quick Preset Chips -->
-        <div class="flex flex-wrap gap-1.5 mt-3">
-          <button type="button" data-gross-preset="100000" class="preset-gross px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 dark:bg-slate-800 dark:hover:bg-blue-900/40 dark:hover:text-blue-300 text-slate-600 dark:text-slate-300 transition tabular-nums">100.000 ₺</button>
-          <button type="button" data-gross-preset="150000" class="preset-gross px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 dark:bg-slate-800 dark:hover:bg-blue-900/40 dark:hover:text-blue-300 text-slate-600 dark:text-slate-300 transition tabular-nums">150.000 ₺</button>
-          <button type="button" data-gross-preset="200000" class="preset-gross px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 dark:bg-slate-800 dark:hover:bg-blue-900/40 dark:hover:text-blue-300 text-slate-600 dark:text-slate-300 transition tabular-nums">200.000 ₺</button>
+        <div class="relative">
+          <input id="inputGrossSalary" type="text" inputmode="decimal" value="" placeholder="Örn: 150.000"
+            class="w-full h-14 pl-4 pr-12 text-2xl sm:text-3xl font-extrabold tabular-nums rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+          <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xl font-bold text-slate-400">₺</span>
         </div>
       </div>
 
-      <!-- Options Row -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-        <!-- BES Toggle -->
-        <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 cursor-pointer min-h-[52px]">
+      <!-- Options Row: BES & Salary Count -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 cursor-pointer">
           <div>
-            <span class="block text-sm font-semibold text-slate-800 dark:text-slate-200">Otomatik BES</span>
+            <span class="block text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">Otomatik BES</span>
             <span class="block text-[11px] text-slate-500 dark:text-slate-400">Brüt %3 kesinti</span>
           </div>
-          <div class="relative inline-flex items-center">
+          <div class="relative inline-flex items-center shrink-0">
             <input id="toggleBesGross" type="checkbox" class="sr-only peer" />
-            <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+            <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
           </div>
         </label>
 
-        <!-- Salary Count -->
-        <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50">
-          <label for="selectSalaryCountGross" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Yıllık Maaş Sayısı</label>
-          <select id="selectSalaryCountGross" class="w-full bg-transparent text-sm font-semibold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer">
+        <div class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex flex-col justify-center">
+          <label for="selectSalaryCountGross" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Yıllık Maaş Sayısı</label>
+          <select id="selectSalaryCountGross"
+            class="w-full bg-transparent text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 focus:outline-none pt-0.5 cursor-pointer">
             <option value="12" class="dark:bg-slate-900">12 Maaş (Standart)</option>
-            <option value="14" class="dark:bg-slate-900">14 Maaş (+Haz, Ara)</option>
-            <option value="16" class="dark:bg-slate-900">16 Maaş (+Mar, Haz, Eyl, Ara)</option>
+            <option value="14" class="dark:bg-slate-900">14 Maaş (Haziran &amp; Aralık Çift)</option>
+            <option value="16" class="dark:bg-slate-900">16 Maaş (Çeyrek Dönem Çift)</option>
           </select>
         </div>
       </div>
 
-      <!-- ZAM ORANI HESAPLA / SİMÜLATÖR -->
-      <div class="border border-indigo-200/80 dark:border-indigo-900/60 rounded-2xl overflow-hidden bg-indigo-50/30 dark:bg-indigo-950/15">
+      <!-- Raise Simulator Card -->
+      <div class="rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 bg-indigo-50/30 dark:bg-indigo-950/20 overflow-hidden">
         <div class="px-4 py-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
@@ -197,93 +205,91 @@
               </svg>
             </div>
             <div class="truncate">
-              <span class="block text-sm font-bold text-slate-900 dark:text-white truncate">Zam Oranı Hesapla / Simülatör</span>
+              <span class="block text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Zam Oranı Hesapla / Simülatör</span>
               <span class="block text-[11px] text-slate-500 dark:text-slate-400 truncate">Alacağınız zam oranına göre eski vs. yeni maaşı kıyaslayın</span>
             </div>
           </div>
           <label class="relative inline-flex items-center cursor-pointer shrink-0">
             <input id="toggleRaiseSim" type="checkbox" class="sr-only peer" />
-            <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+            <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
           </label>
         </div>
 
         <div id="raiseSimAccordion" class="accordion-content">
           <div class="accordion-inner">
-            <div class="p-4 pt-3 border-t border-indigo-100 dark:border-indigo-900/50 space-y-4 bg-white/80 dark:bg-slate-900/80">
+            <div class="p-4 pt-3 border-t border-indigo-100 dark:border-indigo-900/50 space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="inputRaisePercent" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Zam Oranı (%)</label>
+                <div class="space-y-2">
+                  <label for="inputRaisePercent" class="block text-xs font-semibold text-slate-600 dark:text-slate-400">Zam Oranı (%)</label>
                   <div class="relative">
-                    <input id="inputRaisePercent" type="number" inputmode="decimal" step="0.5" min="0" max="500" value="25"
-                      class="w-full h-11 pl-3.5 pr-9 text-lg font-bold tabular-nums rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <input id="inputRaisePercent" type="number" inputmode="decimal" step="0.5" min="0" value="25"
+                      class="w-full h-11 pl-3.5 pr-9 text-base font-bold tabular-nums rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                     <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">%</span>
                   </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-raise-preset="15" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%15</button>
+                    <button type="button" data-raise-preset="20" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%20</button>
+                    <button type="button" data-raise-preset="25" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 ring-1 ring-indigo-200 dark:ring-indigo-800 transition tabular-nums">+%25</button>
+                    <button type="button" data-raise-preset="30" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%30</button>
+                    <button type="button" data-raise-preset="40" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%40</button>
+                    <button type="button" data-raise-preset="50" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%50</button>
+                  </div>
                 </div>
-                <div>
-                  <label for="selectRaiseStartMonth" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Zam Başlangıç Ayı</label>
-                  <select id="selectRaiseStartMonth" class="w-full h-11 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-semibold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    <option value="0">Ocak (Tüm Yıl)</option>
-                    <option value="1">Şubat</option>
-                    <option value="2">Mart</option>
-                    <option value="3">Nisan</option>
-                    <option value="4">Mayıs</option>
-                    <option value="5">Haziran</option>
-                    <option value="6">Temmuz (Ara Zam)</option>
-                    <option value="7">Ağustos</option>
-                    <option value="8">Eylül</option>
-                    <option value="9">Ekim</option>
-                    <option value="10">Kasım</option>
-                    <option value="11">Aralık</option>
-                  </select>
+
+                <div class="space-y-3">
+                  <div>
+                    <label for="selectRaiseStartMonth" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Zam Başlangıç Ayı</label>
+                    <select id="selectRaiseStartMonth"
+                      class="w-full h-11 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                      <option value="0">Ocak (Tüm Yıl)</option>
+                      <option value="1">Şubat</option>
+                      <option value="2">Mart</option>
+                      <option value="3">Nisan</option>
+                      <option value="4">Mayıs</option>
+                      <option value="5">Haziran</option>
+                      <option value="6">Temmuz (Ara Zam)</option>
+                      <option value="7">Ağustos</option>
+                      <option value="8">Eylül</option>
+                      <option value="9">Ekim</option>
+                      <option value="10">Kasım</option>
+                      <option value="11">Aralık</option>
+                    </select>
+                  </div>
+                  <label class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer pt-1">
+                    <input id="toggleRaiseAllowances" type="checkbox" class="w-4 h-4 accent-indigo-600 rounded" />
+                    <span>Net yardımlara da aynı zam oranını uygula</span>
+                  </label>
                 </div>
               </div>
 
-              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 cursor-pointer">
-                <input id="toggleRaiseAllowances" type="checkbox" class="w-4 h-4 accent-indigo-600 rounded" />
-                <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Net yardımlara da aynı zam oranını uygula</span>
-              </label>
-
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-raise-preset="15" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%15</button>
-                <button type="button" data-raise-preset="20" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%20</button>
-                <button type="button" data-raise-preset="25" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 ring-1 ring-indigo-200 dark:ring-indigo-800 transition tabular-nums">+%25</button>
-                <button type="button" data-raise-preset="30" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%30</button>
-                <button type="button" data-raise-preset="40" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%40</button>
-                <button type="button" data-raise-preset="50" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%50</button>
+              <!-- Raise Comparison Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 tabular-nums">
+                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+                  <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Eski Brüt → Zamlı Brüt</span>
+                  <div class="flex items-baseline gap-2 flex-wrap">
+                    <span id="raiseOldGross" class="text-xs text-slate-400 line-through">0,00 ₺</span>
+                    <span class="text-slate-400">→</span>
+                    <span id="raiseNewGross" class="text-base font-extrabold text-indigo-600 dark:text-indigo-400">0,00 ₺</span>
+                  </div>
+                  <div id="raiseDiffGross" class="text-[11px] font-semibold text-indigo-600/80 dark:text-indigo-400/80">+0,00 ₺ brüt artış</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+                  <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Eski Ort. Net → Zamlı Ort. Net</span>
+                  <div class="flex items-baseline gap-2 flex-wrap">
+                    <span id="raiseOldNet" class="text-xs text-slate-400 line-through">0,00 ₺</span>
+                    <span class="text-slate-400">→</span>
+                    <span id="raiseNewNet" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400">0,00 ₺</span>
+                  </div>
+                  <div id="raiseDiffNet" class="text-[11px] font-semibold text-emerald-600/80 dark:text-emerald-400/80">+0,00 ₺ aylık ort. net artış</div>
+                </div>
               </div>
 
-              <div class="rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 p-4 text-white space-y-3 shadow-sm">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 tabular-nums">
-                  <div class="bg-white/10 rounded-xl p-3">
-                    <span class="block text-[11px] text-indigo-100 font-medium">Brüt Maaş Değişimi</span>
-                    <div class="text-sm sm:text-base font-bold mt-0.5 flex flex-wrap items-baseline gap-1.5">
-                      <span id="raiseOldGross" class="line-through opacity-75 text-xs">0,00 ₺</span>
-                      <span>→</span>
-                      <span id="raiseNewGross" class="text-white">0,00 ₺</span>
-                    </div>
-                    <span id="raiseDiffGross" class="text-[11px] text-emerald-300 font-semibold">+0,00 ₺ brüt artış</span>
-                  </div>
-                  <div class="bg-white/10 rounded-xl p-3">
-                    <span class="block text-[11px] text-indigo-100 font-medium">Aylık Ortalama Net Değişimi</span>
-                    <div class="text-sm sm:text-base font-bold mt-0.5 flex flex-wrap items-baseline gap-1.5">
-                      <span id="raiseOldNet" class="line-through opacity-75 text-xs">0,00 ₺</span>
-                      <span>→</span>
-                      <span id="raiseNewNet" class="text-emerald-300">0,00 ₺</span>
-                    </div>
-                    <span id="raiseDiffNet" class="text-[11px] text-emerald-300 font-semibold">+0,00 ₺ net artış</span>
-                  </div>
-                </div>
-                <div id="raiseRealNetHighlight" class="text-xs bg-slate-950/25 rounded-lg px-3 py-2 text-indigo-50 leading-relaxed">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60">
+                <p id="raiseRealNetHighlight" class="text-xs text-indigo-900 dark:text-indigo-200 leading-relaxed">
                   Zam etkisini görmek için yukarıdan mevcut brüt maaşınızı girin.
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <span class="text-[11px] text-slate-500 dark:text-slate-400">
-                  Tablo ve grafik şu an zamlı senaryoya göre hesaplanıyor.
-                </span>
+                </p>
                 <button id="btnApplyRaisedGross" type="button"
-                  class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+                  class="shrink-0 h-9 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
                   Yeni Brütü Baz Maaş Yap
                 </button>
               </div>
@@ -292,30 +298,26 @@
         </div>
       </div>
 
-      <!-- Collapsible Monthly Bonus / Raise Panel -->
-      <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+      <!-- Collapsible Monthly Custom Bonuses / Overrides -->
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
         <button id="btnToggleCustomMonths" type="button"
-          class="w-full flex items-center justify-between px-4 py-3 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 text-left transition">
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Aylık Özel Prim / Ara Zam Ekle</span>
-            <span id="badgeCustomMonths" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300">Aktif</span>
+          class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left bg-slate-50/70 hover:bg-slate-100/70 dark:bg-slate-950/50 dark:hover:bg-slate-800/50 transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-blue-600 dark:text-blue-400 font-bold text-base leading-none">+</span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">Aylık Özel Prim / Ara Zam Ekle</span>
+            <span id="badgeCustomMonths" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300">Aktif</span>
           </div>
-          <svg id="chevronCustomMonths" class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="chevronCustomMonths" class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
         <div id="customMonthsAccordion" class="accordion-content">
           <div class="accordion-inner">
-            <div class="p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="text-xs text-slate-500 dark:text-slate-400">
-                  İstediğiniz aya ek brüt prim yazabilir veya ara zam sonrası yeni brüt maaşı girebilirsiniz.
-                </p>
-                <button id="btnClearCustomMonths" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400">
-                  Tümünü Temizle
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">İstediğiniz aya brüt prim ekleyebilir veya o ayın baz brüt maaşını değiştirebilirsiniz.</p>
+                <button id="btnClearCustomMonths" type="button" class="text-[11px] font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400 shrink-0">
+                  Temizle
                 </button>
               </div>
               <div id="customMonthsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
@@ -326,10 +328,11 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- MODE 2: NETTEN BRÜTE INPUT CARD                           -->
+    <!-- MODE 2: NETTEN BRÜTE (NET TO GROSS)                       -->
     <!-- ========================================================= -->
-    <section id="panelNetToGross" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-5">
-      <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl grid grid-cols-2 gap-1">
+    <section id="panelNetToGross" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4 shadow-sm">
+      <!-- Submode Toggle -->
+      <div class="bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl grid grid-cols-2 gap-1">
         <button type="button" data-net-submode="avg"
           class="net-submode-btn min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition">
           Yıllık Ortalama Net
@@ -340,61 +343,69 @@
         </button>
       </div>
 
-      <div>
-        <label for="inputTargetNet" id="labelTargetNet" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-          Hedef Aylık Ortalama Net Maaş (TL)
-        </label>
-        <div class="relative">
-          <input id="inputTargetNet" type="text" inputmode="decimal" value=""
-            class="w-full h-14 pl-4 pr-12 text-2xl sm:text-3xl font-bold tabular-nums rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
-            placeholder="Hedef net maaş girin..." />
-          <span class="absolute right-4 top-1/2 -translate-y-1/2 text-lg font-bold text-slate-400 dark:text-slate-500 pointer-events-none">₺</span>
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="inputTargetNet" id="labelTargetNet" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
+            Hedef Aylık Ortalama Net Maaş (TL)
+          </label>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-net-preset="100000"
+              class="preset-net px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800 dark:hover:bg-emerald-900/40 dark:hover:text-emerald-300 text-slate-600 dark:text-slate-300 transition tabular-nums">
+              100.000 ₺
+            </button>
+            <button type="button" data-net-preset="150000"
+              class="preset-net px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800 dark:hover:bg-emerald-900/40 dark:hover:text-emerald-300 text-slate-600 dark:text-slate-300 transition tabular-nums">
+              150.000 ₺
+            </button>
+            <button type="button" data-net-preset="200000"
+              class="preset-net px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800 dark:hover:bg-emerald-900/40 dark:hover:text-emerald-300 text-slate-600 dark:text-slate-300 transition tabular-nums">
+              200.000 ₺
+            </button>
+          </div>
         </div>
 
-        <!-- Quick Preset Chips -->
-        <div class="flex flex-wrap gap-1.5 mt-3">
-          <button type="button" data-net-preset="100000" class="preset-net px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800 dark:hover:bg-emerald-900/40 dark:hover:text-emerald-300 text-slate-600 dark:text-slate-300 transition tabular-nums">100.000 ₺</button>
-          <button type="button" data-net-preset="150000" class="preset-net px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800 dark:hover:bg-emerald-900/40 dark:hover:text-emerald-300 text-slate-600 dark:text-slate-300 transition tabular-nums">150.000 ₺</button>
-          <button type="button" data-net-preset="200000" class="preset-net px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-slate-800 dark:hover:bg-emerald-900/40 dark:hover:text-emerald-300 text-slate-600 dark:text-slate-300 transition tabular-nums">200.000 ₺</button>
+        <div class="relative">
+          <input id="inputTargetNet" type="text" inputmode="decimal" value="" placeholder="Örn: 150.000"
+            class="w-full h-14 pl-4 pr-12 text-2xl sm:text-3xl font-extrabold tabular-nums rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+          <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xl font-bold text-slate-400">₺</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-        <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 cursor-pointer min-h-[52px]">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 cursor-pointer">
           <div>
-            <span class="block text-sm font-semibold text-slate-800 dark:text-slate-200">Otomatik BES</span>
-            <span class="block text-[11px] text-slate-500 dark:text-slate-400">BES sonrası hedef net</span>
+            <span class="block text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">Otomatik BES (%3)</span>
+            <span class="block text-[11px] text-slate-500 dark:text-slate-400">BES kesintisi sonrası hedef net</span>
           </div>
-          <div class="relative inline-flex items-center">
+          <div class="relative inline-flex items-center shrink-0">
             <input id="toggleBesNet" type="checkbox" class="sr-only peer" />
-            <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+            <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
           </div>
         </label>
 
-        <div id="wrapSalaryCountNet" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50">
-          <label for="selectSalaryCountNet" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Yıllık Maaş Sayısı</label>
-          <select id="selectSalaryCountNet" class="w-full bg-transparent text-sm font-semibold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer">
+        <div id="wrapSalaryCountNet" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex flex-col justify-center transition-opacity">
+          <label for="selectSalaryCountNet" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Yıllık Maaş Sayısı</label>
+          <select id="selectSalaryCountNet"
+            class="w-full bg-transparent text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 focus:outline-none pt-0.5 cursor-pointer">
             <option value="12" class="dark:bg-slate-900">12 Maaş (Standart)</option>
-            <option value="14" class="dark:bg-slate-900">14 Maaş (+Haz, Ara)</option>
-            <option value="16" class="dark:bg-slate-900">16 Maaş (+Mar, Haz, Eyl, Ara)</option>
+            <option value="14" class="dark:bg-slate-900">14 Maaş (Haziran &amp; Aralık Çift)</option>
+            <option value="16" class="dark:bg-slate-900">16 Maaş (Çeyrek Dönem Çift)</option>
           </select>
         </div>
       </div>
 
-      <!-- Required Gross Result Banner -->
-      <div class="rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 p-4 sm:p-5 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- Solved Gross Result Highlight -->
+      <div class="rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-md">
         <div>
           <span id="solvedGrossLabel" class="text-xs font-semibold uppercase tracking-wider text-blue-100">Gereken Sabit Aylık Brüt Maaş</span>
-          <div id="solvedGrossValue" class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-0.5">0,00 ₺</div>
+          <div id="solvedGrossSub" class="text-xs text-blue-100/90 mt-0.5 tabular-nums">Yıllık Toplam Brüt: 0,00 ₺</div>
         </div>
-        <div id="solvedGrossSub" class="text-xs sm:text-sm text-blue-100 sm:text-right tabular-nums">
-          Yıllık Toplam Brüt: 0,00 ₺
-        </div>
+        <div id="solvedGrossValue" class="text-2xl sm:text-3xl font-extrabold tabular-nums">0,00 ₺</div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- SHARED: SEÇMELİ ENGELLİ VERGİ İNDİRİMİ (MOD 1 & 2)        -->
+    <!-- SHARED: SEÇMELİ ENGELLİ VERGİ İNDİRİMİ (MOD 1, 2 & 3)     -->
     <!-- ========================================================= -->
     <section id="panelDisability" class="bg-white dark:bg-slate-900 rounded-2xl border border-teal-200/80 dark:border-teal-900/60 shadow-sm overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
@@ -445,11 +456,11 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 tabular-nums">
                   <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <span class="block text-[10px] font-medium text-slate-500 dark:text-slate-400">Aylık Ek Net Kazanç</span>
+                    <span id="disGainLabel1" class="block text-[10px] font-medium text-slate-500 dark:text-slate-400">Aylık Ek Net Kazanç</span>
                     <span id="disMonthlyGain" class="text-sm font-extrabold text-teal-600 dark:text-teal-400">+0,00 ₺</span>
                   </div>
                   <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <span class="block text-[10px] font-medium text-slate-500 dark:text-slate-400">Yıllık Ek Net Kazanç</span>
+                    <span id="disGainLabel2" class="block text-[10px] font-medium text-slate-500 dark:text-slate-400">Yıllık Ek Net Kazanç</span>
                     <span id="disYearlyGain" class="text-sm font-extrabold text-teal-600 dark:text-teal-400">+0,00 ₺</span>
                   </div>
                 </div>
@@ -763,14 +774,24 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Offer A -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4 shadow-sm">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400">
               <span class="w-6 h-6 rounded-lg bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-xs font-extrabold">A</span>
               Teklif A
             </span>
+            <div class="bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl inline-flex gap-0.5" role="group" aria-label="Teklif A Maaş Türü">
+              <button type="button" data-cmp-offer="A" data-cmp-type="gross"
+                class="cmp-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition">
+                Brüt
+              </button>
+              <button type="button" data-cmp-offer="A" data-cmp-type="net"
+                class="cmp-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
+                Net
+              </button>
+            </div>
           </div>
           <div>
-            <label for="cmpGrossA" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Aylık Brüt Maaş (TL)</label>
+            <label for="cmpGrossA" id="labelCmpGrossA" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Aylık Brüt Maaş (TL)</label>
             <input id="cmpGrossA" type="text" inputmode="decimal" value="" placeholder="Brüt maaş girin..."
               class="w-full h-12 px-3.5 text-lg font-bold tabular-nums rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
@@ -784,7 +805,7 @@
               </select>
             </div>
             <div>
-              <label for="cmpBonusA" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Yıllık Ek Prim (Brüt)</label>
+              <label for="cmpBonusA" id="labelCmpBonusA" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Yıllık Ek Prim (Brüt)</label>
               <input id="cmpBonusA" type="text" inputmode="decimal" value="" placeholder="0"
                 class="w-full h-11 px-3 text-sm font-bold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
@@ -795,21 +816,31 @@
               class="w-full h-11 px-3 text-sm font-bold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <label class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 cursor-pointer">
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Otomatik BES (%3)</span>
+            <span id="labelCmpBesA" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Otomatik BES (%3)</span>
             <input id="cmpBesA" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
           </label>
         </div>
 
         <!-- Offer B -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4 shadow-sm">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 dark:text-indigo-400">
               <span class="w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-xs font-extrabold">B</span>
               Teklif B
             </span>
+            <div class="bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl inline-flex gap-0.5" role="group" aria-label="Teklif B Maaş Türü">
+              <button type="button" data-cmp-offer="B" data-cmp-type="gross"
+                class="cmp-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
+                Brüt
+              </button>
+              <button type="button" data-cmp-offer="B" data-cmp-type="net"
+                class="cmp-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
+                Net
+              </button>
+            </div>
           </div>
           <div>
-            <label for="cmpGrossB" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Aylık Brüt Maaş (TL)</label>
+            <label for="cmpGrossB" id="labelCmpGrossB" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Aylık Brüt Maaş (TL)</label>
             <input id="cmpGrossB" type="text" inputmode="decimal" value="" placeholder="Brüt maaş girin..."
               class="w-full h-12 px-3.5 text-lg font-bold tabular-nums rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
@@ -823,7 +854,7 @@
               </select>
             </div>
             <div>
-              <label for="cmpBonusB" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Yıllık Ek Prim (Brüt)</label>
+              <label for="cmpBonusB" id="labelCmpBonusB" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Yıllık Ek Prim (Brüt)</label>
               <input id="cmpBonusB" type="text" inputmode="decimal" value="" placeholder="0"
                 class="w-full h-11 px-3 text-sm font-bold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
@@ -834,7 +865,7 @@
               class="w-full h-11 px-3 text-sm font-bold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <label class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 cursor-pointer">
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Otomatik BES (%3)</span>
+            <span id="labelCmpBesB" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Otomatik BES (%3)</span>
             <input id="cmpBesB" type="checkbox" class="w-4 h-4 accent-indigo-600 rounded" />
           </label>
         </div>
@@ -850,8 +881,8 @@
             <thead>
               <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                 <th class="py-3 px-4 font-semibold">Kriter</th>
-                <th class="py-3 px-4 font-semibold text-right text-blue-600 dark:text-blue-400">Teklif A</th>
-                <th class="py-3 px-4 font-semibold text-right text-indigo-600 dark:text-indigo-400">Teklif B</th>
+                <th id="cmpThA" class="py-3 px-4 font-semibold text-right text-blue-600 dark:text-blue-400">Teklif A (Brüt)</th>
+                <th id="cmpThB" class="py-3 px-4 font-semibold text-right text-indigo-600 dark:text-indigo-400">Teklif B (Brüt)</th>
                 <th class="py-3 px-4 font-semibold text-right">Fark (B − A)</th>
               </tr>
             </thead>
@@ -991,6 +1022,8 @@
       let params = loadParams();
       let currentMode = 'grossToNet'; // 'grossToNet' | 'netToGross' | 'compare'
       let netSubMode = 'avg';         // 'avg' | 'fixed'
+      let cmpTypeA = 'gross';         // 'gross' | 'net'
+      let cmpTypeB = 'gross';         // 'gross' | 'net'
       let employerRate = 0.2275;      // 0.2275 | 0.1875 | 0.1775
       let lastResult = null;
       let lastBaselineResult = null;
@@ -1421,26 +1454,30 @@
 
       /**
        * Month-by-month binary search solver: Finds monthly gross array required to
-       * achieve an exact fixed net every single month of 2026.
+       * achieve specific net targets for each of the 12 months of 2026.
        */
-      function solveGrossArrayForFixedNet(targetFixedPayrollNet, opts) {
-        if (targetFixedPayrollNet <= 0) return Array(12).fill(0);
+      function solveGrossArrayForMonthlyNets(monthlyNetTargets, opts) {
         const minExemptions = computeMinWageExemptions(params);
         const grossArr = [];
         let cumMatrah = 0;
 
         for (let m = 0; m < 12; m++) {
+          const targetNet = monthlyNetTargets[m] || 0;
+          if (targetNet <= 0) {
+            grossArr.push(0);
+            continue;
+          }
           let low = 0;
-          let high = Math.max(targetFixedPayrollNet * 3, 500000);
+          let high = Math.max(targetNet * 3, 500000);
           for (let guard = 0; guard < 12; guard++) {
             const test = calculateSingleMonth(high, cumMatrah, m, { ...opts, allowance: 0 }, params, minExemptions);
-            if (test.net >= targetFixedPayrollNet) break;
+            if (test.net >= targetNet) break;
             high *= 2;
           }
           for (let iter = 0; iter < 65; iter++) {
             const mid = (low + high) / 2;
             const test = calculateSingleMonth(mid, cumMatrah, m, { ...opts, allowance: 0 }, params, minExemptions);
-            if (test.net < targetFixedPayrollNet) low = mid;
+            if (test.net < targetNet) low = mid;
             else high = mid;
           }
           const solved = (low + high) / 2;
@@ -1449,6 +1486,15 @@
           grossArr.push(solved);
         }
         return grossArr;
+      }
+
+      /**
+       * Month-by-month binary search solver: Finds monthly gross array required to
+       * achieve an exact fixed net every single month of 2026.
+       */
+      function solveGrossArrayForFixedNet(targetFixedPayrollNet, opts) {
+        if (targetFixedPayrollNet <= 0) return Array(12).fill(0);
+        return solveGrossArrayForMonthlyNets(Array(12).fill(targetFixedPayrollNet), opts);
       }
 
       // =========================================================================
@@ -1815,6 +1861,9 @@
       }
 
       function renderDisabilitySummary(grossArr, besEnabled, disInfo, allowancesArr) {
+        document.getElementById('disGainLabel1').textContent = 'Aylık Ek Net Kazanç';
+        document.getElementById('disGainLabel2').textContent = 'Yıllık Ek Net Kazanç';
+
         const badgeEl = document.getElementById('disabilityDegreeBadge');
         if (disInfo.degree === 0) {
           badgeEl.textContent = '%40 ve üzeri engellilik oranında vergi indirimi uygulanır.';
@@ -1844,25 +1893,67 @@
       }
 
       function renderCompareMode() {
-        const grossA = parseTurkishNumber(document.getElementById('cmpGrossA').value);
+        const disInfo = getDisabilityInfo();
+
+        const salaryA = parseTurkishNumber(document.getElementById('cmpGrossA').value);
         const countA = parseInt(document.getElementById('cmpCountA').value, 10) || 12;
         const bonusA = parseTurkishNumber(document.getElementById('cmpBonusA').value);
         const allowA = parseTurkishNumber(document.getElementById('cmpAllowA').value);
         const besA = document.getElementById('cmpBesA').checked;
 
-        const grossB = parseTurkishNumber(document.getElementById('cmpGrossB').value);
+        const salaryB = parseTurkishNumber(document.getElementById('cmpGrossB').value);
         const countB = parseInt(document.getElementById('cmpCountB').value, 10) || 12;
         const bonusB = parseTurkishNumber(document.getElementById('cmpBonusB').value);
         const allowB = parseTurkishNumber(document.getElementById('cmpAllowB').value);
         const besB = document.getElementById('cmpBesB').checked;
 
-        const arrA = buildMonthlyGrossArray(grossA, countA, false, null);
-        if (bonusA > 0) arrA[11] += bonusA;
-        const arrB = buildMonthlyGrossArray(grossB, countB, false, null);
-        if (bonusB > 0) arrB[11] += bonusB;
+        const evaluateOffer = (salary, count, bonus, allow, bes, type, disDed) => {
+          const schedule = buildMonthlyGrossArray(salary, count, false, null);
+          if (bonus > 0) schedule[11] += bonus;
+          const grossArr = type === 'net'
+            ? solveGrossArrayForMonthlyNets(schedule, { bes, disabilityDeduction: disDed })
+            : schedule;
+          return calculateAnnualPayroll(grossArr, {
+            bes,
+            disabilityDeduction: disDed,
+            monthlyAllowance: allow
+          });
+        };
 
-        const resA = calculateAnnualPayroll(arrA, { bes: besA, monthlyAllowance: allowA });
-        const resB = calculateAnnualPayroll(arrB, { bes: besB, monthlyAllowance: allowB });
+        const resA = evaluateOffer(salaryA, countA, bonusA, allowA, besA, cmpTypeA, disInfo.deduction);
+        const resB = evaluateOffer(salaryB, countB, bonusB, allowB, besB, cmpTypeB, disInfo.deduction);
+
+        // Update shared Disability Panel summary for Compare mode
+        const badgeEl = document.getElementById('disabilityDegreeBadge');
+        document.getElementById('disGainLabel1').textContent = cmpTypeA === 'net'
+          ? 'Teklif A Vergi Tasarrufu (Yıllık)'
+          : 'Teklif A Ek Net Kazanç (Yıllık)';
+        document.getElementById('disGainLabel2').textContent = cmpTypeB === 'net'
+          ? 'Teklif B Vergi Tasarrufu (Yıllık)'
+          : 'Teklif B Ek Net Kazanç (Yıllık)';
+
+        if (disInfo.degree === 0) {
+          badgeEl.textContent = '%40 ve üzeri engellilik oranında vergi indirimi uygulanır.';
+          document.getElementById('disMonthlyGain').textContent = '+0,00 ₺';
+          document.getElementById('disYearlyGain').textContent = '+0,00 ₺';
+        } else {
+          badgeEl.textContent = `${disInfo.degree}. Derece Engellilik İndirimi (${fmtInt.format(disInfo.deduction)} TL/ay matrah indirimi)`;
+          const resANoDis = evaluateOffer(salaryA, countA, bonusA, allowA, besA, cmpTypeA, 0);
+          const resBNoDis = evaluateOffer(salaryB, countB, bonusB, allowB, besB, cmpTypeB, 0);
+
+          const effA = cmpTypeA === 'net'
+            ? Math.max(0, resANoDis.totals.totalDeductions - resA.totals.totalDeductions)
+            : Math.max(0, resA.totals.net - resANoDis.totals.net);
+          const effB = cmpTypeB === 'net'
+            ? Math.max(0, resBNoDis.totals.totalDeductions - resB.totals.totalDeductions)
+            : Math.max(0, resB.totals.net - resBNoDis.totals.net);
+
+          document.getElementById('disMonthlyGain').textContent = (cmpTypeA === 'net' ? '-' : '+') + tl(effA);
+          document.getElementById('disYearlyGain').textContent = (cmpTypeB === 'net' ? '-' : '+') + tl(effB);
+        }
+
+        document.getElementById('cmpThA').textContent = `Teklif A (${cmpTypeA === 'net' ? 'Net' : 'Brüt'})`;
+        document.getElementById('cmpThB').textContent = `Teklif B (${cmpTypeB === 'net' ? 'Net' : 'Brüt'})`;
 
         const banner = document.getElementById('cmpWinnerBanner');
         const diffYear = resB.totals.combinedNet - resA.totals.combinedNet;
@@ -1871,7 +1962,7 @@
         if (resA.totals.combinedNet === 0 && resB.totals.combinedNet === 0) {
           banner.innerHTML = `
             <div class="text-sm font-bold">Teklif Karşılaştırmaya Hazır</div>
-            <p class="text-xs text-emerald-100 mt-1">İki teklifin aylık brüt maaşlarını ve varsa ek prim/yardımlarını girerek yıllık net kazanç farkını anında görebilirsiniz.</p>
+            <p class="text-xs text-emerald-100 mt-1">İki teklifin aylık brüt veya net maaşlarını ve varsa ek prim/yardımlarını girerek yıllık net kazanç farkını anında görebilirsiniz.</p>
           `;
         } else if (Math.abs(diffYear) < 1) {
           banner.innerHTML = `
@@ -1899,11 +1990,13 @@
         }
 
         const rows = [
+          { label: 'Aylık Ortalama Brüt', a: resA.avgGross, b: resB.avgGross },
           { label: 'Yıllık Toplam Brüt', a: resA.totals.gross, b: resB.totals.gross },
           { label: 'Yıllık Bordro Neti', a: resA.totals.net, b: resB.totals.net },
           { label: 'Yıllık Net Yardımlar', a: resA.totals.allowance, b: resB.totals.allowance },
           { label: 'Yıllık Toplam Ele Geçen', a: resA.totals.combinedNet, b: resB.totals.combinedNet, highlight: true },
           { label: 'Aylık Ortalama Ele Geçen', a: resA.avgCombinedNet, b: resB.avgCombinedNet, highlight: true },
+          ...(disInfo.deduction > 0 ? [{ label: 'Yıllık Engelli Matrah İndirimi', a: resA.totals.disabilityDeduction, b: resB.totals.disabilityDeduction }] : []),
           { label: 'Yıllık Toplam Vergi + Kesinti', a: resA.totals.totalDeductions, b: resB.totals.totalDeductions, inverse: true }
         ];
 
@@ -2289,7 +2382,7 @@
 
             document.getElementById('panelGrossToNet').classList.toggle('hidden', currentMode !== 'grossToNet');
             document.getElementById('panelNetToGross').classList.toggle('hidden', currentMode !== 'netToGross');
-            document.getElementById('panelDisability').classList.toggle('hidden', currentMode === 'compare');
+            document.getElementById('panelDisability').classList.remove('hidden');
             document.getElementById('panelAllowances').classList.toggle('hidden', currentMode === 'compare');
             document.getElementById('resultsContainer').classList.toggle('hidden', currentMode === 'compare');
             document.getElementById('panelCompare').classList.toggle('hidden', currentMode !== 'compare');
@@ -2513,6 +2606,42 @@
         });
 
         // Mode 3: Compare Offers
+        document.querySelectorAll('.cmp-type-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const offer = btn.dataset.cmpOffer;
+            const type = btn.dataset.cmpType;
+            if (offer === 'A') cmpTypeA = type;
+            else cmpTypeB = type;
+
+            const activeColor = offer === 'A'
+              ? 'text-blue-600 dark:text-blue-400'
+              : 'text-indigo-600 dark:text-indigo-400';
+
+            document.querySelectorAll(`.cmp-type-btn[data-cmp-offer="${offer}"]`).forEach(b => {
+              const active = b.dataset.cmpType === type;
+              b.className = active
+                ? `cmp-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 ${activeColor} shadow-sm transition`
+                : 'cmp-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
+            });
+
+            const isNet = type === 'net';
+            document.getElementById(`labelCmpGross${offer}`).textContent = isNet
+              ? 'Aylık Net Maaş (TL)'
+              : 'Aylık Brüt Maaş (TL)';
+            document.getElementById(`cmpGross${offer}`).placeholder = isNet
+              ? 'Net maaş girin...'
+              : 'Brüt maaş girin...';
+            document.getElementById(`labelCmpBonus${offer}`).textContent = isNet
+              ? 'Yıllık Ek Prim (Net)'
+              : 'Yıllık Ek Prim (Brüt)';
+            document.getElementById(`labelCmpBes${offer}`).textContent = isNet
+              ? 'Otomatik BES (%3) (BES sonrası net)'
+              : 'Otomatik BES (%3)';
+
+            renderCompareMode();
+          });
+        });
+
         ['cmpGrossA', 'cmpBonusA', 'cmpAllowA', 'cmpGrossB', 'cmpBonusB', 'cmpAllowB'].forEach(id => {
           attachSmartNumberInput(document.getElementById(id), renderCompareMode);
         });

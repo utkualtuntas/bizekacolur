@@ -500,9 +500,18 @@
       <div id="allowancesAccordion" class="accordion-content">
         <div class="accordion-inner">
           <div class="p-4 sm:p-5 pt-3 border-t border-emerald-100 dark:border-emerald-900/50 space-y-4">
-            <div class="text-xs text-emerald-800 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 rounded-xl px-3.5 py-2.5">
-              Buraya eklenen yardımlar SGK ve gelir vergisi kesintisi olmadan doğrudan aylık net gelirinize eklenir.
-            </div>
+            <label class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/40 cursor-pointer">
+              <div class="min-w-0">
+                <span class="block text-xs font-bold text-emerald-900 dark:text-emerald-200">Bordroda brütleştirilerek ödenir (Matraha dahil)</span>
+                <span id="allowanceModeInfo" class="block text-[11px] text-emerald-800/80 dark:text-emerald-300/80 mt-0.5 leading-snug">
+                  Net tutarın brüt karşılığı bordro kazancına ve kümülatif vergi matrahına eklenir; vergi dilimine göre ay bazında brüt tutar artar.
+                </span>
+              </div>
+              <div class="relative inline-flex items-center shrink-0">
+                <input id="toggleGrossUpAllowances" type="checkbox" checked class="sr-only peer" />
+                <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+              </div>
+            </label>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <!-- Yemek Yardımı -->
@@ -566,7 +575,7 @@
             </div>
 
             <!-- Allowance Summary -->
-            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 tabular-nums">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 tabular-nums">
               <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60">
                 <span class="block text-[11px] font-medium text-emerald-800 dark:text-emerald-300">Aylık Toplam Net Yardım</span>
                 <span id="allowanceMonthlyTotal" class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">0,00 ₺</span>
@@ -574,6 +583,11 @@
               <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60">
                 <span class="block text-[11px] font-medium text-emerald-800 dark:text-emerald-300">Yıllık Toplam Net Yardım</span>
                 <span id="allowanceYearlyTotal" class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">0,00 ₺</span>
+              </div>
+              <div id="allowanceGrossSummaryBox" class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/60">
+                <span class="block text-[11px] font-medium text-blue-800 dark:text-blue-300">Yıllık Brüt Karşılığı</span>
+                <span id="allowanceYearlyGross" class="text-base font-extrabold text-blue-700 dark:text-blue-400">0,00 ₺</span>
+                <span id="allowanceMonthlyGrossSub" class="block text-[10px] text-blue-700/75 dark:text-blue-300/75">Ort. 0,00 ₺ / ay</span>
               </div>
             </div>
           </div>
@@ -696,6 +710,8 @@
               <tr class="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
                 <th class="py-3 px-4 font-semibold">Ay</th>
                 <th class="py-3 px-3 font-semibold text-right">Brüt Maaş</th>
+                <th id="thAllowGrossCol" class="py-3 px-3 font-semibold text-right text-blue-600 dark:text-blue-400 hidden">Ek Gelir (Brüt)</th>
+                <th id="thTotalGrossCol" class="py-3 px-3 font-semibold text-right text-slate-700 dark:text-slate-200 hidden">Toplam Brüt</th>
                 <th class="py-3 px-3 font-semibold text-right">SGK + İşs.</th>
                 <th id="thDisCol" class="py-3 px-3 font-semibold text-right text-teal-600 dark:text-teal-400 hidden">Engelli İnd.</th>
                 <th class="py-3 px-3 font-semibold text-right">Küm. Matrah</th>
@@ -703,9 +719,9 @@
                 <th class="py-3 px-3 font-semibold text-right">Ödenecek GV</th>
                 <th class="py-3 px-3 font-semibold text-right">Damga V.</th>
                 <th id="thBesCol" class="py-3 px-3 font-semibold text-right hidden">BES</th>
-                <th class="py-3 px-4 font-semibold text-right text-emerald-700 dark:text-emerald-400">Bordro Neti</th>
-                <th id="thAllowCol" class="py-3 px-3 font-semibold text-right text-teal-600 dark:text-teal-400 hidden">Yardımlar (+)</th>
-                <th id="thTotalNetCol" class="py-3 px-4 font-semibold text-right text-emerald-800 dark:text-emerald-300 hidden">Toplam Ele Geçen</th>
+                <th id="thBaseNetCol" class="py-3 px-4 font-semibold text-right text-emerald-700 dark:text-emerald-400">Bordro Neti</th>
+                <th id="thAllowCol" class="py-3 px-3 font-semibold text-right text-teal-600 dark:text-teal-400 hidden">Ek Gelir (Net)</th>
+                <th id="thTotalNetCol" class="py-3 px-4 font-semibold text-right text-emerald-800 dark:text-emerald-300 hidden">Toplam Net</th>
               </tr>
             </thead>
             <tbody id="desktopTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 tabular-nums"></tbody>
@@ -815,6 +831,10 @@
             <label for="cmpAllowA" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Aylık Net Yardımlar (Yemek/Yol/Ev vb.)</label>
             <input id="cmpAllowA" type="text" inputmode="decimal" value="" placeholder="0"
               class="w-full h-11 px-3 text-sm font-bold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <label class="flex items-center gap-2 mt-2 cursor-pointer">
+              <input id="cmpGrossUpA" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded" />
+              <span class="text-[11px] font-medium text-slate-600 dark:text-slate-400">Bordroda brütleştirilir (kümülatif matraha dahil)</span>
+            </label>
           </div>
           <label class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 cursor-pointer">
             <span id="labelCmpBesA" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Otomatik BES (%3)</span>
@@ -864,6 +884,10 @@
             <label for="cmpAllowB" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Aylık Net Yardımlar (Yemek/Yol/Ev vb.)</label>
             <input id="cmpAllowB" type="text" inputmode="decimal" value="" placeholder="0"
               class="w-full h-11 px-3 text-sm font-bold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <label class="flex items-center gap-2 mt-2 cursor-pointer">
+              <input id="cmpGrossUpB" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded" />
+              <span class="text-[11px] font-medium text-slate-600 dark:text-slate-400">Bordroda brütleştirilir (kümülatif matraha dahil)</span>
+            </label>
           </div>
           <label class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 cursor-pointer">
             <span id="labelCmpBesB" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Otomatik BES (%3)</span>
@@ -1272,6 +1296,8 @@
             monthIdx,
             month: MONTHS[monthIdx],
             monthShort: MONTHS_SHORT[monthIdx],
+            baseGross: 0,
+            allowanceGross: 0,
             gross: 0,
             sgkBase: 0,
             sgk: 0,
@@ -1289,6 +1315,7 @@
             payableStamp: 0,
             bes: 0,
             totalDeductions: 0,
+            baseNet: 0,
             net: 0,
             allowance: allow,
             totalNet: allow
@@ -1328,6 +1355,8 @@
           monthIdx,
           month: MONTHS[monthIdx],
           monthShort: MONTHS_SHORT[monthIdx],
+          baseGross: gross,
+          allowanceGross: 0,
           gross,
           sgkBase,
           sgk,
@@ -1345,6 +1374,7 @@
           payableStamp,
           bes,
           totalDeductions,
+          baseNet: net,
           net,
           allowance,
           totalNet
@@ -1352,7 +1382,32 @@
       }
 
       /**
+       * Binary search solver: Finds the grossed-up allowance amount (`allowanceGross`)
+       * to add on top of `baseGross` so that the month's total net equals `baseNet + netAllowance`.
+       */
+      function solveAllowanceGross(baseGross, baseNet, netAllowance, prevCumMatrah, monthIdx, opts, p, minExemptions) {
+        if (netAllowance <= 0) return 0;
+        const targetTotalNet = baseNet + netAllowance;
+        let low = 0;
+        let high = Math.max(netAllowance * 2.5, 10000);
+        for (let guard = 0; guard < 15; guard++) {
+          const test = calculateSingleMonth(baseGross + high, prevCumMatrah, monthIdx, opts, p, minExemptions);
+          if (test.net >= targetTotalNet) break;
+          high *= 2;
+        }
+        for (let iter = 0; iter < 50; iter++) {
+          const mid = (low + high) / 2;
+          const test = calculateSingleMonth(baseGross + mid, prevCumMatrah, monthIdx, opts, p, minExemptions);
+          if (test.net < targetTotalNet) low = mid;
+          else high = mid;
+        }
+        return (low + high) / 2;
+      }
+
+      /**
        * Calculates full 12-month payroll breakdown & summary statistics.
+       * When `opts.grossUpAllowances` is true, monthly net allowances are grossed up
+       * onto the payslip, increasing gross earnings, taxes, and cumulative tax matrah.
        */
       function calculateAnnualPayroll(monthlyGrossArr, opts = {}) {
         const p = opts.params || params;
@@ -1360,28 +1415,55 @@
         const allowancesArr = Array.isArray(opts.allowancesArr)
           ? opts.allowancesArr
           : Array(12).fill(opts.monthlyAllowance || 0);
+        const grossUp = opts.grossUpAllowances !== false;
 
         const months = [];
         let cumMatrah = 0;
 
         for (let i = 0; i < 12; i++) {
-          const row = calculateSingleMonth(
-            monthlyGrossArr[i] || 0,
-            cumMatrah,
-            i,
-            {
-              bes: !!opts.bes,
-              disabilityDeduction: opts.disabilityDeduction || 0,
-              allowance: allowancesArr[i] || 0
-            },
-            p,
-            minExemptions
-          );
+          const baseGross = monthlyGrossArr[i] || 0;
+          const allowNet = allowancesArr[i] || 0;
+          const monthOpts = {
+            bes: !!opts.bes,
+            disabilityDeduction: opts.disabilityDeduction || 0,
+            allowance: 0
+          };
+
+          let row;
+          if (grossUp && allowNet > 0) {
+            // Calculate base salary net at the current cumulative matrah first
+            const baseRow = calculateSingleMonth(baseGross, cumMatrah, i, monthOpts, p, minExemptions);
+            // Gross up the net allowance on top of baseGross so total net = baseRow.net + allowNet
+            const allowGross = solveAllowanceGross(baseGross, baseRow.net, allowNet, cumMatrah, i, monthOpts, p, minExemptions);
+            const combinedRow = calculateSingleMonth(baseGross + allowGross, cumMatrah, i, monthOpts, p, minExemptions);
+            row = {
+              ...combinedRow,
+              baseGross,
+              allowanceGross: allowGross,
+              gross: baseGross + allowGross,
+              baseNet: baseRow.net,
+              allowance: allowNet,
+              net: combinedRow.net,
+              totalNet: combinedRow.net
+            };
+          } else {
+            row = calculateSingleMonth(
+              baseGross,
+              cumMatrah,
+              i,
+              { ...monthOpts, allowance: allowNet },
+              p,
+              minExemptions
+            );
+          }
+
           cumMatrah = row.cumMatrah;
           months.push(row);
         }
 
         const totals = months.reduce((acc, m) => {
+          acc.baseGross += m.baseGross;
+          acc.allowanceGross += m.allowanceGross;
           acc.gross += m.gross;
           acc.sgkBase += m.sgkBase;
           acc.sgk += m.sgk;
@@ -1391,102 +1473,126 @@
           acc.payableStamp += m.payableStamp;
           acc.bes += m.bes;
           acc.totalDeductions += m.totalDeductions;
+          acc.baseNet += m.baseNet;
           acc.net += m.net;
           acc.allowance += m.allowance;
           acc.combinedNet += m.totalNet;
           return acc;
         }, {
-          gross: 0, sgkBase: 0, sgk: 0, unemp: 0, disabilityDeduction: 0,
-          payableGv: 0, payableStamp: 0, bes: 0, totalDeductions: 0,
-          net: 0, allowance: 0, combinedNet: 0
+          baseGross: 0, allowanceGross: 0, gross: 0, sgkBase: 0, sgk: 0, unemp: 0,
+          disabilityDeduction: 0, payableGv: 0, payableStamp: 0, bes: 0,
+          totalDeductions: 0, baseNet: 0, net: 0, allowance: 0, combinedNet: 0
         });
 
         const hasAllow = totals.allowance > 0;
         let maxRow = months[0];
         let minRow = months[0];
         months.forEach(m => {
-          const val = hasAllow ? m.totalNet : m.net;
-          const maxVal = hasAllow ? maxRow.totalNet : maxRow.net;
-          const minVal = hasAllow ? minRow.totalNet : minRow.net;
-          if (val > maxVal) maxRow = m;
-          if (val < minVal) minRow = m;
+          const val = m.totalNet;
+          if (val > maxRow.totalNet) maxRow = m;
+          if (val < minRow.totalNet) minRow = m;
         });
 
         return {
           months,
           totals,
+          avgBaseGross: totals.baseGross / 12,
+          avgAllowanceGross: totals.allowanceGross / 12,
           avgGross: totals.gross / 12,
+          avgBaseNet: totals.baseNet / 12,
           avgNet: totals.net / 12,
           avgAllowance: totals.allowance / 12,
           avgCombinedNet: totals.combinedNet / 12,
           netRatio: totals.gross > 0 ? (totals.net / totals.gross) * 100 : 0,
-          max: { month: maxRow.month, net: hasAllow ? maxRow.totalNet : maxRow.net },
-          min: { month: minRow.month, net: hasAllow ? minRow.totalNet : minRow.net },
+          max: { month: maxRow.month, net: maxRow.totalNet },
+          min: { month: minRow.month, net: minRow.totalNet },
           besEnabled: !!opts.bes,
           disabilityEnabled: (opts.disabilityDeduction || 0) > 0,
-          hasAllowances: hasAllow
+          hasAllowances: hasAllow,
+          grossUpAllowances: grossUp && hasAllow
         };
       }
 
       /**
-       * Binary search solver: Finds fixed monthly gross required to achieve a target
-       * annual average payroll net (for 12, 14, or 16 salaries).
+       * Binary search solver: Finds fixed monthly base gross required to achieve a target
+       * annual average salary net (accounting for grossed-up allowances' tax bracket impact).
        */
-      function solveGrossForAverageNet(targetAvgPayrollNet, salaryCount, opts) {
-        if (targetAvgPayrollNet <= 0) return 0;
+      function solveGrossForAverageNet(targetAvgSalaryNet, salaryCount, opts) {
+        if (targetAvgSalaryNet <= 0) return 0;
+        const allowancesArr = Array.isArray(opts.allowancesArr)
+          ? opts.allowancesArr
+          : Array(12).fill(opts.monthlyAllowance || 0);
+        const grossUp = opts.grossUpAllowances !== false;
+
         let low = 0;
-        let high = Math.max(targetAvgPayrollNet * 3.2, 500000);
+        let high = Math.max(targetAvgSalaryNet * 3.2, 500000);
         // Expand upper bound if needed
         for (let guard = 0; guard < 12; guard++) {
           const arr = buildMonthlyGrossArray(high, salaryCount, false, null);
-          const res = calculateAnnualPayroll(arr, { ...opts, monthlyAllowance: 0 });
-          if (res.avgNet >= targetAvgPayrollNet) break;
+          const res = calculateAnnualPayroll(arr, { ...opts, allowancesArr, grossUpAllowances: grossUp });
+          if (res.avgBaseNet >= targetAvgSalaryNet) break;
           high *= 2;
         }
-        for (let iter = 0; iter < 65; iter++) {
+        for (let iter = 0; iter < 55; iter++) {
           const mid = (low + high) / 2;
           const arr = buildMonthlyGrossArray(mid, salaryCount, false, null);
-          const res = calculateAnnualPayroll(arr, { ...opts, monthlyAllowance: 0 });
-          if (res.avgNet < targetAvgPayrollNet) low = mid;
+          const res = calculateAnnualPayroll(arr, { ...opts, allowancesArr, grossUpAllowances: grossUp });
+          if (res.avgBaseNet < targetAvgSalaryNet) low = mid;
           else high = mid;
         }
         return (low + high) / 2;
       }
 
       /**
-       * Month-by-month binary search solver: Finds monthly gross array required to
-       * achieve specific net targets for each of the 12 months of 2026.
+       * Month-by-month binary search solver: Finds monthly base gross array required to
+       * achieve specific salary net targets for each of the 12 months of 2026, while
+       * properly carrying forward cumulative matrah from grossed-up net allowances.
        */
       function solveGrossArrayForMonthlyNets(monthlyNetTargets, opts) {
         const minExemptions = computeMinWageExemptions(params);
-        const grossArr = [];
+        const allowancesArr = Array.isArray(opts.allowancesArr)
+          ? opts.allowancesArr
+          : Array(12).fill(opts.monthlyAllowance || 0);
+        const grossUp = opts.grossUpAllowances !== false;
+        const baseGrossArr = [];
         let cumMatrah = 0;
 
         for (let m = 0; m < 12; m++) {
-          const targetNet = monthlyNetTargets[m] || 0;
-          if (targetNet <= 0) {
-            grossArr.push(0);
-            continue;
+          const targetSalaryNet = monthlyNetTargets[m] || 0;
+          const allowNet = grossUp ? (allowancesArr[m] || 0) : 0;
+          const monthOpts = { bes: !!opts.bes, disabilityDeduction: opts.disabilityDeduction || 0, allowance: 0 };
+
+          let solvedBase = 0;
+          if (targetSalaryNet > 0) {
+            let low = 0;
+            let high = Math.max(targetSalaryNet * 3, 500000);
+            for (let guard = 0; guard < 12; guard++) {
+              const test = calculateSingleMonth(high, cumMatrah, m, monthOpts, params, minExemptions);
+              if (test.net >= targetSalaryNet) break;
+              high *= 2;
+            }
+            for (let iter = 0; iter < 55; iter++) {
+              const mid = (low + high) / 2;
+              const test = calculateSingleMonth(mid, cumMatrah, m, monthOpts, params, minExemptions);
+              if (test.net < targetSalaryNet) low = mid;
+              else high = mid;
+            }
+            solvedBase = (low + high) / 2;
           }
-          let low = 0;
-          let high = Math.max(targetNet * 3, 500000);
-          for (let guard = 0; guard < 12; guard++) {
-            const test = calculateSingleMonth(high, cumMatrah, m, { ...opts, allowance: 0 }, params, minExemptions);
-            if (test.net >= targetNet) break;
-            high *= 2;
+
+          if (allowNet > 0) {
+            const baseRow = calculateSingleMonth(solvedBase, cumMatrah, m, monthOpts, params, minExemptions);
+            const allowGross = solveAllowanceGross(solvedBase, baseRow.net, allowNet, cumMatrah, m, monthOpts, params, minExemptions);
+            const finalRow = calculateSingleMonth(solvedBase + allowGross, cumMatrah, m, monthOpts, params, minExemptions);
+            cumMatrah = finalRow.cumMatrah;
+          } else {
+            const finalized = calculateSingleMonth(solvedBase, cumMatrah, m, monthOpts, params, minExemptions);
+            cumMatrah = finalized.cumMatrah;
           }
-          for (let iter = 0; iter < 65; iter++) {
-            const mid = (low + high) / 2;
-            const test = calculateSingleMonth(mid, cumMatrah, m, { ...opts, allowance: 0 }, params, minExemptions);
-            if (test.net < targetNet) low = mid;
-            else high = mid;
-          }
-          const solved = (low + high) / 2;
-          const finalized = calculateSingleMonth(solved, cumMatrah, m, { ...opts, allowance: 0 }, params, minExemptions);
-          cumMatrah = finalized.cumMatrah;
-          grossArr.push(solved);
+
+          baseGrossArr.push(solvedBase);
         }
-        return grossArr;
+        return baseGrossArr;
       }
 
       /**
@@ -1525,9 +1631,9 @@
         const hasAnyValue = res.totals.gross > 0 || hasAllow;
 
         document.getElementById('kpiAvgNetTitle').textContent = hasAllow ? 'Aylık Ort. Toplam Gelir' : 'Aylık Ortalama Net';
-        document.getElementById('kpiAvgNet').textContent = tl(hasAllow ? res.avgCombinedNet : res.avgNet);
+        document.getElementById('kpiAvgNet').textContent = tl(res.avgCombinedNet);
         document.getElementById('kpiAvgNetSub').textContent = hasAllow
-          ? `Maaş: ${tl(res.avgNet)} + Yardım: ${tl(res.avgAllowance)}`
+          ? `Maaş: ${tl(res.avgBaseNet)} + Ek Gelir: ${tl(res.avgAllowance)}`
           : '12 aylık net ortalama';
         document.getElementById('kpiNetRatio').textContent = '%' + res.netRatio.toFixed(1).replace('.', ',');
 
@@ -1536,10 +1642,12 @@
         document.getElementById('kpiMinMonth').textContent = hasAnyValue ? res.min.month : '—';
         document.getElementById('kpiMinNet').textContent = tl(res.min.net);
 
-        document.getElementById('kpiTotalNet').textContent = tl(hasAllow ? res.totals.combinedNet : res.totals.net);
-        document.getElementById('kpiTotalGrossSub').textContent = hasAllow
-          ? `Brüt: ${tl(res.totals.gross)} • Yardım: ${tl(res.totals.allowance)}`
-          : `Brüt: ${tl(res.totals.gross)}`;
+        document.getElementById('kpiTotalNet').textContent = tl(res.totals.combinedNet);
+        document.getElementById('kpiTotalGrossSub').textContent = res.grossUpAllowances
+          ? `Toplam Brüt: ${tl(res.totals.gross)} (Ek Brüt: +${tl(res.totals.allowanceGross)})`
+          : (hasAllow
+            ? `Brüt: ${tl(res.totals.gross)} • Vergisiz Yardım: ${tl(res.totals.allowance)}`
+            : `Brüt: ${tl(res.totals.gross)}`);
         document.getElementById('kpiTotalDeductions').textContent = tl(res.totals.totalDeductions);
       }
 
@@ -1599,7 +1707,7 @@
             const oldY = padTop + chartH - oldH;
             html += `<rect x="${centerX - bw - 1.5}" y="${oldY}" width="${bw}" height="${oldH}" rx="4" fill="#94a3b8" opacity="0.65" />`;
 
-            const payH = (m.net / maxVal) * chartH;
+            const payH = (m.baseNet / maxVal) * chartH;
             const allowH = (m.allowance / maxVal) * chartH;
             const totH = Math.max(2, payH + allowH);
             const topY = padTop + chartH - totH;
@@ -1613,7 +1721,7 @@
           } else {
             const bw = Math.min(30, barSlot * 0.62);
             const bx = centerX - bw / 2;
-            const payH = (m.net / maxVal) * chartH;
+            const payH = (m.baseNet / maxVal) * chartH;
             const allowH = (m.allowance / maxVal) * chartH;
             const totH = Math.max(2, payH + allowH);
             const topY = padTop + chartH - totH;
@@ -1655,10 +1763,13 @@
             const idx = parseInt(hit.dataset.barIdx, 10);
             const m = res.months[idx];
             let lines = `<div class="font-bold text-slate-100 mb-1">${m.month} 2026 <span class="text-slate-400 font-normal">(${m.bracketLabel})</span></div>`;
-            lines += `<div class="flex justify-between gap-4"><span>Bordro Neti:</span><strong class="text-emerald-400 tabular-nums">${tl(m.net)}</strong></div>`;
+            lines += `<div class="flex justify-between gap-4"><span>${m.allowance > 0 ? 'Maaş Neti:' : 'Bordro Neti:'}</span><strong class="text-emerald-400 tabular-nums">${tl(m.baseNet)}</strong></div>`;
             if (m.allowance > 0) {
-              lines += `<div class="flex justify-between gap-4"><span>Net Yardımlar:</span><strong class="text-teal-300 tabular-nums">+${tl(m.allowance)}</strong></div>`;
-              lines += `<div class="flex justify-between gap-4 border-t border-slate-700 mt-1 pt-1"><span>Toplam Gelir:</span><strong class="text-white tabular-nums">${tl(m.totalNet)}</strong></div>`;
+              lines += `<div class="flex justify-between gap-4"><span>Ek Gelir (Net):</span><strong class="text-teal-300 tabular-nums">+${tl(m.allowance)}</strong></div>`;
+              if (m.allowanceGross > 0) {
+                lines += `<div class="flex justify-between gap-4 text-[11px]"><span class="text-slate-400">Ek Gelir Brütü:</span><span class="text-blue-300 tabular-nums">+${tl(m.allowanceGross)}</span></div>`;
+              }
+              lines += `<div class="flex justify-between gap-4 border-t border-slate-700 mt-1 pt-1"><span>Toplam Ele Geçen:</span><strong class="text-white tabular-nums">${tl(m.totalNet)}</strong></div>`;
             }
             if (isCompareBars) {
               const oldM = baselineRes.months[idx];
@@ -1725,10 +1836,11 @@
       function renderMobileCards(res) {
         const container = document.getElementById('mobileAccordionList');
         const hasAllow = res.hasAllowances;
+        const grossUp = res.grossUpAllowances;
 
         container.innerHTML = res.months.map((m, idx) => {
           const badgeCls = getBracketBadgeClass(m.topRate);
-          const displayNet = hasAllow ? m.totalNet : m.net;
+          const displayNet = m.totalNet;
           return `
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
               <button type="button" data-acc-month="${idx}" class="month-acc-btn w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left active:bg-slate-50 dark:active:bg-slate-800/50 transition">
@@ -1739,7 +1851,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                   <div class="text-right tabular-nums">
                     <div class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">${tl(displayNet)}</div>
-                    ${hasAllow ? `<div class="text-[10px] text-teal-600 dark:text-teal-400">+${tl(m.allowance)} yardım</div>` : ''}
+                    ${hasAllow ? `<div class="text-[10px] text-teal-600 dark:text-teal-400">+${tl(m.allowance)} ek gelir</div>` : ''}
                   </div>
                   <svg class="acc-chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -1749,15 +1861,17 @@
               <div class="accordion-content">
                 <div class="accordion-inner">
                   <div class="px-4 pb-3.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs space-y-1.5 tabular-nums bg-slate-50/50 dark:bg-slate-950/40">
-                    <div class="flex justify-between"><span class="text-slate-500">Brüt Maaş</span><span class="font-semibold">${tl(m.gross)}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">${grossUp ? 'Baz Brüt Maaş' : 'Brüt Maaş'}</span><span class="font-semibold">${tl(m.baseGross)}</span></div>
+                    ${grossUp ? `<div class="flex justify-between"><span class="text-blue-600 dark:text-blue-400">Ek Gelir Brüt Karşılığı (+)</span><span class="text-blue-600 dark:text-blue-400 font-semibold">+${tl(m.allowanceGross)}</span></div>` : ''}
+                    ${grossUp ? `<div class="flex justify-between border-b border-slate-200/70 dark:border-slate-800 pb-1"><span class="text-slate-700 dark:text-slate-300 font-semibold">Toplam Bordro Brütü</span><span class="font-bold">${tl(m.gross)}</span></div>` : ''}
                     <div class="flex justify-between"><span class="text-slate-500">SGK + İşsizlik (%15)</span><span class="text-rose-600 dark:text-rose-400">-${tl(m.sgk + m.unemp)}</span></div>
                     ${res.disabilityEnabled ? `<div class="flex justify-between"><span class="text-teal-600 dark:text-teal-400">Engelli Matrah İndirimi</span><span class="text-teal-600 dark:text-teal-400 font-semibold">${tl(m.disabilityDeduction)}</span></div>` : ''}
                     <div class="flex justify-between"><span class="text-slate-500">Kümülatif GV Matrahı</span><span class="font-medium">${tl(m.cumMatrah)}</span></div>
                     <div class="flex justify-between"><span class="text-slate-500">Ödenecek Gelir Vergisi</span><span class="text-rose-600 dark:text-rose-400">-${tl(m.payableGv)}</span></div>
                     <div class="flex justify-between"><span class="text-slate-500">Ödenecek Damga Vergisi</span><span class="text-rose-600 dark:text-rose-400">-${tl(m.payableStamp)}</span></div>
                     ${res.besEnabled ? `<div class="flex justify-between"><span class="text-slate-500">Otomatik BES (%3)</span><span class="text-rose-600 dark:text-rose-400">-${tl(m.bes)}</span></div>` : ''}
-                    <div class="flex justify-between pt-1.5 border-t border-slate-200 dark:border-slate-800 font-bold"><span class="text-slate-700 dark:text-slate-200">Bordro Neti</span><span class="text-emerald-700 dark:text-emerald-400">${tl(m.net)}</span></div>
-                    ${hasAllow ? `<div class="flex justify-between text-teal-700 dark:text-teal-400 font-semibold"><span>Net Yardımlar (+)</span><span>+${tl(m.allowance)}</span></div>` : ''}
+                    <div class="flex justify-between pt-1.5 border-t border-slate-200 dark:border-slate-800 font-bold"><span class="text-slate-700 dark:text-slate-200">${hasAllow ? 'Maaş Neti' : 'Bordro Neti'}</span><span class="text-emerald-700 dark:text-emerald-400">${tl(m.baseNet)}</span></div>
+                    ${hasAllow ? `<div class="flex justify-between text-teal-700 dark:text-teal-400 font-semibold"><span>Ek Gelirler (Net)</span><span>+${tl(m.allowance)}</span></div>` : ''}
                     ${hasAllow ? `<div class="flex justify-between font-extrabold text-emerald-800 dark:text-emerald-300"><span>Toplam Ele Geçen</span><span>${tl(m.totalNet)}</span></div>` : ''}
                   </div>
                 </div>
@@ -1780,11 +1894,15 @@
         const showDis = res.disabilityEnabled;
         const showBes = res.besEnabled;
         const showAllow = res.hasAllowances;
+        const showGrossUp = res.grossUpAllowances;
 
+        document.getElementById('thAllowGrossCol').classList.toggle('hidden', !showGrossUp);
+        document.getElementById('thTotalGrossCol').classList.toggle('hidden', !showGrossUp);
         document.getElementById('thDisCol').classList.toggle('hidden', !showDis);
         document.getElementById('thBesCol').classList.toggle('hidden', !showBes);
         document.getElementById('thAllowCol').classList.toggle('hidden', !showAllow);
         document.getElementById('thTotalNetCol').classList.toggle('hidden', !showAllow);
+        document.getElementById('thBaseNetCol').textContent = showAllow ? 'Maaş Neti' : 'Bordro Neti';
 
         const tbody = document.getElementById('desktopTableBody');
         tbody.innerHTML = res.months.map(m => {
@@ -1792,7 +1910,9 @@
           return `
             <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
               <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">${m.month}</td>
-              <td class="py-3 px-3 text-right font-medium">${tl(m.gross)}</td>
+              <td class="py-3 px-3 text-right font-medium">${tl(m.baseGross)}</td>
+              ${showGrossUp ? `<td class="py-3 px-3 text-right font-semibold text-blue-600 dark:text-blue-400">+${tl(m.allowanceGross)}</td>` : ''}
+              ${showGrossUp ? `<td class="py-3 px-3 text-right font-bold text-slate-800 dark:text-slate-100">${tl(m.gross)}</td>` : ''}
               <td class="py-3 px-3 text-right text-slate-600 dark:text-slate-400">${tl(m.sgk + m.unemp)}</td>
               ${showDis ? `<td class="py-3 px-3 text-right text-teal-600 dark:text-teal-400 font-medium">${tl(m.disabilityDeduction)}</td>` : ''}
               <td class="py-3 px-3 text-right text-slate-500 dark:text-slate-400">${tl(m.cumMatrah)}</td>
@@ -1800,7 +1920,7 @@
               <td class="py-3 px-3 text-right text-rose-600 dark:text-rose-400">${tl(m.payableGv)}</td>
               <td class="py-3 px-3 text-right text-slate-600 dark:text-slate-400">${tl(m.payableStamp)}</td>
               ${showBes ? `<td class="py-3 px-3 text-right text-violet-600 dark:text-violet-400">${tl(m.bes)}</td>` : ''}
-              <td class="py-3 px-4 text-right font-bold text-emerald-700 dark:text-emerald-400">${tl(m.net)}</td>
+              <td class="py-3 px-4 text-right font-bold text-emerald-700 dark:text-emerald-400">${tl(m.baseNet)}</td>
               ${showAllow ? `<td class="py-3 px-3 text-right font-semibold text-teal-600 dark:text-teal-400">+${tl(m.allowance)}</td>` : ''}
               ${showAllow ? `<td class="py-3 px-4 text-right font-extrabold text-emerald-800 dark:text-emerald-300">${tl(m.totalNet)}</td>` : ''}
             </tr>
@@ -1812,7 +1932,9 @@
         tfoot.innerHTML = `
           <tr>
             <td class="py-3 px-4 text-slate-900 dark:text-white">Yıllık Toplam</td>
-            <td class="py-3 px-3 text-right">${tl(t.gross)}</td>
+            <td class="py-3 px-3 text-right">${tl(t.baseGross)}</td>
+            ${showGrossUp ? `<td class="py-3 px-3 text-right text-blue-600 dark:text-blue-400">+${tl(t.allowanceGross)}</td>` : ''}
+            ${showGrossUp ? `<td class="py-3 px-3 text-right text-slate-900 dark:text-white">${tl(t.gross)}</td>` : ''}
             <td class="py-3 px-3 text-right">${tl(t.sgk + t.unemp)}</td>
             ${showDis ? `<td class="py-3 px-3 text-right text-teal-600 dark:text-teal-400">${tl(t.disabilityDeduction)}</td>` : ''}
             <td class="py-3 px-3 text-right text-slate-400">—</td>
@@ -1820,13 +1942,15 @@
             <td class="py-3 px-3 text-right text-rose-600 dark:text-rose-400">${tl(t.payableGv)}</td>
             <td class="py-3 px-3 text-right">${tl(t.payableStamp)}</td>
             ${showBes ? `<td class="py-3 px-3 text-right text-violet-600 dark:text-violet-400">${tl(t.bes)}</td>` : ''}
-            <td class="py-3 px-4 text-right text-emerald-700 dark:text-emerald-400">${tl(t.net)}</td>
+            <td class="py-3 px-4 text-right text-emerald-700 dark:text-emerald-400">${tl(t.baseNet)}</td>
             ${showAllow ? `<td class="py-3 px-3 text-right text-teal-600 dark:text-teal-400">+${tl(t.allowance)}</td>` : ''}
             ${showAllow ? `<td class="py-3 px-4 text-right text-emerald-800 dark:text-emerald-300">${tl(t.combinedNet)}</td>` : ''}
           </tr>
           <tr class="text-slate-600 dark:text-slate-300 bg-slate-100/60 dark:bg-slate-800/80">
             <td class="py-2.5 px-4">Aylık Ortalama</td>
-            <td class="py-2.5 px-3 text-right">${tl(t.gross / 12)}</td>
+            <td class="py-2.5 px-3 text-right">${tl(t.baseGross / 12)}</td>
+            ${showGrossUp ? `<td class="py-2.5 px-3 text-right text-blue-600 dark:text-blue-400">+${tl(t.allowanceGross / 12)}</td>` : ''}
+            ${showGrossUp ? `<td class="py-2.5 px-3 text-right">${tl(t.gross / 12)}</td>` : ''}
             <td class="py-2.5 px-3 text-right">${tl((t.sgk + t.unemp) / 12)}</td>
             ${showDis ? `<td class="py-2.5 px-3 text-right text-teal-600 dark:text-teal-400">${tl(t.disabilityDeduction / 12)}</td>` : ''}
             <td class="py-2.5 px-3 text-right text-slate-400">—</td>
@@ -1834,7 +1958,7 @@
             <td class="py-2.5 px-3 text-right text-rose-600 dark:text-rose-400">${tl(t.payableGv / 12)}</td>
             <td class="py-2.5 px-3 text-right">${tl(t.payableStamp / 12)}</td>
             ${showBes ? `<td class="py-2.5 px-3 text-right text-violet-600 dark:text-violet-400">${tl(t.bes / 12)}</td>` : ''}
-            <td class="py-2.5 px-4 text-right text-emerald-700 dark:text-emerald-400">${tl(res.avgNet)}</td>
+            <td class="py-2.5 px-4 text-right text-emerald-700 dark:text-emerald-400">${tl(res.avgBaseNet)}</td>
             ${showAllow ? `<td class="py-2.5 px-3 text-right text-teal-600 dark:text-teal-400">+${tl(res.avgAllowance)}</td>` : ''}
             ${showAllow ? `<td class="py-2.5 px-4 text-right text-emerald-800 dark:text-emerald-300">${tl(res.avgCombinedNet)}</td>` : ''}
           </tr>
@@ -1854,14 +1978,19 @@
         const allowRow = document.getElementById('empAllowancesRow');
         if (res.hasAllowances) {
           allowRow.classList.remove('hidden');
-          document.getElementById('empGrandTotal').textContent = tl(totalCost + res.totals.allowance);
-          document.getElementById('empAllowancesSub').textContent = `(Yıllık Yardım: ${tl(res.totals.allowance)})`;
+          if (res.grossUpAllowances) {
+            document.getElementById('empGrandTotal').textContent = tl(totalCost);
+            document.getElementById('empAllowancesSub').textContent = `(Brütleştirilen Ek Gelir: ${tl(res.totals.allowanceGross)} yukarıdaki maliyete dahildir)`;
+          } else {
+            document.getElementById('empGrandTotal').textContent = tl(totalCost + res.totals.allowance);
+            document.getElementById('empAllowancesSub').textContent = `(Vergisiz Yıllık Yardım: ${tl(res.totals.allowance)})`;
+          }
         } else {
           allowRow.classList.add('hidden');
         }
       }
 
-      function renderDisabilitySummary(grossArr, besEnabled, disInfo, allowancesArr) {
+      function renderDisabilitySummary(grossArr, besEnabled, disInfo, allowancesArr, grossUpAllowances) {
         document.getElementById('disGainLabel1').textContent = 'Aylık Ek Net Kazanç';
         document.getElementById('disGainLabel2').textContent = 'Yıllık Ek Net Kazanç';
 
@@ -1874,14 +2003,14 @@
         }
         badgeEl.textContent = `${disInfo.degree}. Derece Engellilik İndirimi (${fmtInt.format(disInfo.deduction)} TL/ay matrah indirimi)`;
 
-        const withDis = calculateAnnualPayroll(grossArr, { bes: besEnabled, disabilityDeduction: disInfo.deduction, allowancesArr });
-        const withoutDis = calculateAnnualPayroll(grossArr, { bes: besEnabled, disabilityDeduction: 0, allowancesArr });
-        const yearlyGain = Math.max(0, withDis.totals.net - withoutDis.totals.net);
+        const withDis = calculateAnnualPayroll(grossArr, { bes: besEnabled, disabilityDeduction: disInfo.deduction, allowancesArr, grossUpAllowances });
+        const withoutDis = calculateAnnualPayroll(grossArr, { bes: besEnabled, disabilityDeduction: 0, allowancesArr, grossUpAllowances });
+        const yearlyGain = Math.max(0, withDis.totals.combinedNet - withoutDis.totals.combinedNet);
         document.getElementById('disMonthlyGain').textContent = '+' + tl(yearlyGain / 12);
         document.getElementById('disYearlyGain').textContent = '+' + tl(yearlyGain);
       }
 
-      function renderAllowanceSummary(monthlyAllowance) {
+      function renderAllowanceSummary(monthlyAllowance, res, grossUpEnabled) {
         const badge = document.getElementById('allowanceHeaderBadge');
         if (monthlyAllowance > 0) {
           badge.classList.remove('hidden');
@@ -1889,8 +2018,23 @@
         } else {
           badge.classList.add('hidden');
         }
-        document.getElementById('allowanceMonthlyTotal').textContent = tl(monthlyAllowance);
-        document.getElementById('allowanceYearlyTotal').textContent = tl(monthlyAllowance * 12);
+        const yearlyNet = res ? res.totals.allowance : monthlyAllowance * 12;
+        const avgNet = res ? res.avgAllowance : monthlyAllowance;
+        document.getElementById('allowanceMonthlyTotal').textContent = tl(avgNet);
+        document.getElementById('allowanceYearlyTotal').textContent = tl(yearlyNet);
+
+        const grossBox = document.getElementById('allowanceGrossSummaryBox');
+        const infoEl = document.getElementById('allowanceModeInfo');
+        if (grossUpEnabled) {
+          grossBox.classList.remove('hidden');
+          const yearlyGross = res ? res.totals.allowanceGross : 0;
+          document.getElementById('allowanceYearlyGross').textContent = tl(yearlyGross);
+          document.getElementById('allowanceMonthlyGrossSub').textContent = `Ort. +${tl(yearlyGross / 12)} / ay`;
+          infoEl.textContent = 'Net tutarın brüt karşılığı bordro kazancına ve kümülatif vergi matrahına eklenir; vergi dilimine göre ay bazında brüt tutar artar.';
+        } else {
+          grossBox.classList.add('hidden');
+          infoEl.textContent = 'Bu yardımlar bordro matrahına dahil edilmeden (vergisiz yan hak / yemek kartı vb.) doğrudan net gelirinize eklenir.';
+        }
       }
 
       function renderCompareMode() {
@@ -1900,29 +2044,37 @@
         const countA = parseInt(document.getElementById('cmpCountA').value, 10) || 12;
         const bonusA = parseTurkishNumber(document.getElementById('cmpBonusA').value);
         const allowA = parseTurkishNumber(document.getElementById('cmpAllowA').value);
+        const grossUpA = document.getElementById('cmpGrossUpA').checked;
         const besA = document.getElementById('cmpBesA').checked;
 
         const salaryB = parseTurkishNumber(document.getElementById('cmpGrossB').value);
         const countB = parseInt(document.getElementById('cmpCountB').value, 10) || 12;
         const bonusB = parseTurkishNumber(document.getElementById('cmpBonusB').value);
         const allowB = parseTurkishNumber(document.getElementById('cmpAllowB').value);
+        const grossUpB = document.getElementById('cmpGrossUpB').checked;
         const besB = document.getElementById('cmpBesB').checked;
 
-        const evaluateOffer = (salary, count, bonus, allow, bes, type, disDed) => {
+        const evaluateOffer = (salary, count, bonus, allow, grossUp, bes, type, disDed) => {
           const schedule = buildMonthlyGrossArray(salary, count, false, null);
           if (bonus > 0) schedule[11] += bonus;
-          const grossArr = type === 'net'
-            ? solveGrossArrayForMonthlyNets(schedule, { bes, disabilityDeduction: disDed })
+          const baseGrossArr = type === 'net'
+            ? solveGrossArrayForMonthlyNets(schedule, {
+              bes,
+              disabilityDeduction: disDed,
+              monthlyAllowance: allow,
+              grossUpAllowances: grossUp
+            })
             : schedule;
-          return calculateAnnualPayroll(grossArr, {
+          return calculateAnnualPayroll(baseGrossArr, {
             bes,
             disabilityDeduction: disDed,
-            monthlyAllowance: allow
+            monthlyAllowance: allow,
+            grossUpAllowances: grossUp
           });
         };
 
-        const resA = evaluateOffer(salaryA, countA, bonusA, allowA, besA, cmpTypeA, disInfo.deduction);
-        const resB = evaluateOffer(salaryB, countB, bonusB, allowB, besB, cmpTypeB, disInfo.deduction);
+        const resA = evaluateOffer(salaryA, countA, bonusA, allowA, grossUpA, besA, cmpTypeA, disInfo.deduction);
+        const resB = evaluateOffer(salaryB, countB, bonusB, allowB, grossUpB, besB, cmpTypeB, disInfo.deduction);
 
         // Update shared Disability Panel summary for Compare mode
         const badgeEl = document.getElementById('disabilityDegreeBadge');
@@ -1939,15 +2091,15 @@
           document.getElementById('disYearlyGain').textContent = '+0,00 ₺';
         } else {
           badgeEl.textContent = `${disInfo.degree}. Derece Engellilik İndirimi (${fmtInt.format(disInfo.deduction)} TL/ay matrah indirimi)`;
-          const resANoDis = evaluateOffer(salaryA, countA, bonusA, allowA, besA, cmpTypeA, 0);
-          const resBNoDis = evaluateOffer(salaryB, countB, bonusB, allowB, besB, cmpTypeB, 0);
+          const resANoDis = evaluateOffer(salaryA, countA, bonusA, allowA, grossUpA, besA, cmpTypeA, 0);
+          const resBNoDis = evaluateOffer(salaryB, countB, bonusB, allowB, grossUpB, besB, cmpTypeB, 0);
 
           const effA = cmpTypeA === 'net'
             ? Math.max(0, resANoDis.totals.totalDeductions - resA.totals.totalDeductions)
-            : Math.max(0, resA.totals.net - resANoDis.totals.net);
+            : Math.max(0, resA.totals.combinedNet - resANoDis.totals.combinedNet);
           const effB = cmpTypeB === 'net'
             ? Math.max(0, resBNoDis.totals.totalDeductions - resB.totals.totalDeductions)
-            : Math.max(0, resB.totals.net - resBNoDis.totals.net);
+            : Math.max(0, resB.totals.combinedNet - resBNoDis.totals.combinedNet);
 
           document.getElementById('disMonthlyGain').textContent = (cmpTypeA === 'net' ? '-' : '+') + tl(effA);
           document.getElementById('disYearlyGain').textContent = (cmpTypeB === 'net' ? '-' : '+') + tl(effB);
@@ -1990,10 +2142,15 @@
           `;
         }
 
+        const hasAnyGrossedAllow = resA.totals.allowanceGross > 0 || resB.totals.allowanceGross > 0;
         const rows = [
-          { label: 'Aylık Ortalama Brüt', a: resA.avgGross, b: resB.avgGross },
+          { label: 'Aylık Ortalama Toplam Brüt', a: resA.avgGross, b: resB.avgGross },
+          ...(hasAnyGrossedAllow ? [
+            { label: 'Yıllık Baz Brüt Maaş', a: resA.totals.baseGross, b: resB.totals.baseGross },
+            { label: 'Yıllık Ek Gelir Brütü', a: resA.totals.allowanceGross, b: resB.totals.allowanceGross }
+          ] : []),
           { label: 'Yıllık Toplam Brüt', a: resA.totals.gross, b: resB.totals.gross },
-          { label: 'Yıllık Bordro Neti', a: resA.totals.net, b: resB.totals.net },
+          { label: 'Yıllık Maaş Neti', a: resA.totals.baseNet, b: resB.totals.baseNet },
           { label: 'Yıllık Net Yardımlar', a: resA.totals.allowance, b: resB.totals.allowance },
           { label: 'Yıllık Toplam Ele Geçen', a: resA.totals.combinedNet, b: resB.totals.combinedNet, highlight: true },
           { label: 'Aylık Ortalama Ele Geçen', a: resA.avgCombinedNet, b: resB.avgCombinedNet, highlight: true },
@@ -2032,7 +2189,7 @@
 
           const disInfo = getDisabilityInfo();
           const monthlyAllowance = getAllowancesTotal();
-          renderAllowanceSummary(monthlyAllowance);
+          const grossUpAllowances = document.getElementById('toggleGrossUpAllowances').checked;
 
           let grossArr = Array(12).fill(0);
           let allowancesArr = Array(12).fill(monthlyAllowance);
@@ -2059,7 +2216,8 @@
             const res = calculateAnnualPayroll(grossArr, {
               bes: besEnabled,
               disabilityDeduction: disInfo.deduction,
-              allowancesArr
+              allowancesArr,
+              grossUpAllowances
             });
 
             if (raiseEnabled) {
@@ -2068,13 +2226,14 @@
               baselineRes = calculateAnnualPayroll(baseGrossArr, {
                 bes: besEnabled,
                 disabilityDeduction: disInfo.deduction,
-                allowancesArr: baseAllowArr
+                allowancesArr: baseAllowArr,
+                grossUpAllowances
               });
 
               const raisedSingleGross = baseGross * (1 + raisePercent / 100);
               const grossDiff = raisedSingleGross - baseGross;
-              const oldAvg = res.hasAllowances || baselineRes.hasAllowances ? baselineRes.avgCombinedNet : baselineRes.avgNet;
-              const newAvg = res.hasAllowances || baselineRes.hasAllowances ? res.avgCombinedNet : res.avgNet;
+              const oldAvg = baselineRes.avgCombinedNet;
+              const newAvg = res.avgCombinedNet;
               const netDiff = newAvg - oldAvg;
               const realNetPct = oldAvg > 0 ? (netDiff / oldAvg) * 100 : 0;
 
@@ -2102,40 +2261,53 @@
             besEnabled = document.getElementById('toggleBesNet').checked;
             const salaryCount = parseInt(document.getElementById('selectSalaryCountNet').value, 10) || 12;
 
-            const solverOpts = { bes: besEnabled, disabilityDeduction: disInfo.deduction };
+            const solverOpts = {
+              bes: besEnabled,
+              disabilityDeduction: disInfo.deduction,
+              allowancesArr,
+              grossUpAllowances
+            };
 
             if (netSubMode === 'fixed') {
               const netSchedule = buildMonthlyGrossArray(inputNet, salaryCount, false, null);
               grossArr = solveGrossArrayForMonthlyNets(netSchedule, solverOpts);
-              const totalGross = grossArr.reduce((a, b) => a + b, 0);
-              document.getElementById('solvedGrossLabel').textContent = salaryCount === 12
-                ? 'Aylık Ortalama Brüt Maaş'
-                : `Aylık Ortalama Brüt (${salaryCount} Maaş)`;
-              document.getElementById('solvedGrossValue').textContent = tl(totalGross / 12);
-              document.getElementById('solvedGrossSub').textContent = grossArr[0] > 0
-                ? `Ocak: ${tl(grossArr[0])} → Aralık: ${tl(grossArr[11])} • Toplam: ${tl(totalGross)}`
-                : 'Yıllık Toplam Brüt: 0,00 ₺';
             } else {
               const solvedBaseGross = solveGrossForAverageNet(inputNet, salaryCount, solverOpts);
               grossArr = buildMonthlyGrossArray(solvedBaseGross, salaryCount, false, null);
-
-              document.getElementById('solvedGrossLabel').textContent = salaryCount === 12
-                ? 'Gereken Sabit Aylık Brüt Maaş'
-                : `Gereken Aylık Brüt Maaş (${salaryCount} Maaş)`;
-              document.getElementById('solvedGrossValue').textContent = tl(solvedBaseGross);
-              const totalGross = grossArr.reduce((a, b) => a + b, 0);
-              document.getElementById('solvedGrossSub').textContent = `Yıllık Toplam Brüt: ${tl(totalGross)}`;
             }
 
             lastResult = calculateAnnualPayroll(grossArr, {
               bes: besEnabled,
               disabilityDeduction: disInfo.deduction,
-              allowancesArr
+              allowancesArr,
+              grossUpAllowances
             });
             lastBaselineResult = null;
+
+            const totalGross = lastResult.totals.gross;
+            const totalBaseGross = lastResult.totals.baseGross;
+            if (netSubMode === 'fixed') {
+              document.getElementById('solvedGrossLabel').textContent = lastResult.grossUpAllowances
+                ? 'Aylık Ortalama Toplam Brüt (Ek Gelir Dahil)'
+                : (salaryCount === 12 ? 'Aylık Ortalama Brüt Maaş' : `Aylık Ortalama Brüt (${salaryCount} Maaş)`);
+              document.getElementById('solvedGrossValue').textContent = tl(totalGross / 12);
+              document.getElementById('solvedGrossSub').textContent = totalGross > 0
+                ? `Ocak: ${tl(lastResult.months[0].gross)} → Aralık: ${tl(lastResult.months[11].gross)} • Toplam: ${tl(totalGross)}`
+                : 'Yıllık Toplam Brüt: 0,00 ₺';
+            } else {
+              const baseSingleGross = grossArr[0] || 0;
+              document.getElementById('solvedGrossLabel').textContent = salaryCount === 12
+                ? 'Gereken Sabit Aylık Brüt Maaş'
+                : `Gereken Aylık Brüt Maaş (${salaryCount} Maaş)`;
+              document.getElementById('solvedGrossValue').textContent = tl(baseSingleGross);
+              document.getElementById('solvedGrossSub').textContent = lastResult.grossUpAllowances
+                ? `Maaş Brütü: ${tl(totalBaseGross)} + Ek Gelir Brütü: ${tl(lastResult.totals.allowanceGross)} = ${tl(totalGross)}`
+                : `Yıllık Toplam Brüt: ${tl(totalGross)}`;
+            }
           }
 
-          renderDisabilitySummary(grossArr, besEnabled, disInfo, allowancesArr);
+          renderAllowanceSummary(monthlyAllowance, lastResult, grossUpAllowances);
+          renderDisabilitySummary(grossArr, besEnabled, disInfo, allowancesArr, grossUpAllowances);
           renderKPIs(lastResult);
           renderChart(lastResult, lastBaselineResult);
           renderStackedDistribution(lastResult);
@@ -2243,17 +2415,23 @@
         const lines = [
           'Bize Kaç Olur? 2026 — Bordro Özeti',
           '--------------------------------',
-          `Yıllık Toplam Brüt: ${tl(r.totals.gross)}`,
-          `Aylık Ortalama Bordro Neti: ${tl(r.avgNet)}`,
+          ...(r.grossUpAllowances ? [
+            `Yıllık Baz Brüt Maaş: ${tl(r.totals.baseGross)}`,
+            `Yıllık Ek Gelir Brütü: +${tl(r.totals.allowanceGross)}`,
+            `Yıllık Toplam Bordro Brütü: ${tl(r.totals.gross)}`
+          ] : [
+            `Yıllık Toplam Brüt: ${tl(r.totals.gross)}`
+          ]),
+          `Aylık Ortalama Maaş Neti: ${tl(r.avgBaseNet)}`,
           ...(r.hasAllowances ? [
-            `Aylık Ortalama Net Yardım: ${tl(r.avgAllowance)}`,
+            `Aylık Ortalama Net Ek Gelir: ${tl(r.avgAllowance)}`,
             `Aylık Ortalama Toplam Gelir: ${tl(r.avgCombinedNet)}`
           ] : []),
-          `Yıllık Toplam Ele Geçen: ${tl(r.hasAllowances ? r.totals.combinedNet : r.totals.net)}`,
+          `Yıllık Toplam Ele Geçen: ${tl(r.totals.combinedNet)}`,
           `En Yüksek (${r.max.month}): ${tl(r.max.net)}`,
           `En Düşük (${r.min.month}): ${tl(r.min.net)}`,
           '--------------------------------',
-          ...r.months.map(m => `${m.month.padEnd(8, ' ')} | ${m.bracketLabel.padEnd(10, ' ')} | Net: ${tl(r.hasAllowances ? m.totalNet : m.net)}`)
+          ...r.months.map(m => `${m.month.padEnd(8, ' ')} | ${m.bracketLabel.padEnd(10, ' ')} | Net: ${tl(m.totalNet)}`)
         ];
         const text = lines.join('\n');
 
@@ -2280,23 +2458,23 @@
         }
         const r = lastResult;
         const headers = [
-          'Ay', 'Brüt Maaş', 'SGK İşçi', 'İşsizlik İşçi', 'Engelli İndirimi',
-          'Kümülatif Matrah', 'Vergi Dilimi', 'Ödenecek GV', 'Damga Vergisi',
-          'BES', 'Bordro Neti', 'Net Yardımlar', 'Toplam Ele Geçen'
+          'Ay', 'Baz Brüt Maaş', 'Ek Gelir Brütü', 'Toplam Bordro Brütü', 'SGK İşçi', 'İşsizlik İşçi',
+          'Engelli İndirimi', 'Kümülatif Matrah', 'Vergi Dilimi', 'Ödenecek GV', 'Damga Vergisi',
+          'BES', 'Maaş Neti', 'Net Ek Gelirler', 'Toplam Ele Geçen'
         ];
         const n = (v) => v.toFixed(2).replace('.', ',');
         const csvRows = [
           headers.join(';'),
           ...r.months.map(m => [
-            m.month, n(m.gross), n(m.sgk), n(m.unemp), n(m.disabilityDeduction),
-            n(m.cumMatrah), m.bracketLabel, n(m.payableGv), n(m.payableStamp),
-            n(m.bes), n(m.net), n(m.allowance), n(m.totalNet)
+            m.month, n(m.baseGross), n(m.allowanceGross), n(m.gross), n(m.sgk), n(m.unemp),
+            n(m.disabilityDeduction), n(m.cumMatrah), m.bracketLabel, n(m.payableGv),
+            n(m.payableStamp), n(m.bes), n(m.baseNet), n(m.allowance), n(m.totalNet)
           ].join(';')),
           [
-            'YILLIK TOPLAM', n(r.totals.gross), n(r.totals.sgk), n(r.totals.unemp),
-            n(r.totals.disabilityDeduction), '', '', n(r.totals.payableGv),
-            n(r.totals.payableStamp), n(r.totals.bes), n(r.totals.net),
-            n(r.totals.allowance), n(r.totals.combinedNet)
+            'YILLIK TOPLAM', n(r.totals.baseGross), n(r.totals.allowanceGross), n(r.totals.gross),
+            n(r.totals.sgk), n(r.totals.unemp), n(r.totals.disabilityDeduction), '', '',
+            n(r.totals.payableGv), n(r.totals.payableStamp), n(r.totals.bes),
+            n(r.totals.baseNet), n(r.totals.allowance), n(r.totals.combinedNet)
           ].join(';')
         ];
 
@@ -2554,6 +2732,7 @@
           document.getElementById('allowancesAccordion').classList.toggle('open', e.target.checked);
           recalculate();
         });
+        document.getElementById('toggleGrossUpAllowances').addEventListener('change', recalculate);
 
         attachSmartNumberInput(document.getElementById('inputAllowanceMeal'), recalculate);
         attachSmartNumberInput(document.getElementById('inputAllowanceTransport'), recalculate);
@@ -2646,7 +2825,7 @@
         ['cmpGrossA', 'cmpBonusA', 'cmpAllowA', 'cmpGrossB', 'cmpBonusB', 'cmpAllowB'].forEach(id => {
           attachSmartNumberInput(document.getElementById(id), renderCompareMode);
         });
-        ['cmpCountA', 'cmpBesA', 'cmpCountB', 'cmpBesB'].forEach(id => {
+        ['cmpCountA', 'cmpBesA', 'cmpGrossUpA', 'cmpCountB', 'cmpBesB', 'cmpGrossUpB'].forEach(id => {
           document.getElementById(id).addEventListener('change', renderCompareMode);
         });
 

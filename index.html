@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Bize Kaç Olur? — 2026 Türkiye Bordro &amp; Vergi Hesaplayıcı</title>
   <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M12 7v18c5.5 0 9.5-3.6 9.5-9M8.5 14l10-3.1M8.5 18.2l10-3.1' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -81,8 +82,8 @@
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-sm shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 4.5v15c5 0 9-3.3 9-8M5.5 10.5l9-2.8M5.5 14.2l9-2.8" />
           </svg>
         </div>
         <div class="truncate">
@@ -331,22 +332,22 @@
     <!-- MODE 2: NETTEN BRÜTE (NET TO GROSS)                       -->
     <!-- ========================================================= -->
     <section id="panelNetToGross" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4 shadow-sm">
-      <!-- Submode Toggle -->
+      <!-- Submode Toggle (Default: Fixed Monthly Net) -->
       <div class="bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl grid grid-cols-2 gap-1">
-        <button type="button" data-net-submode="avg"
-          class="net-submode-btn min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition">
-          Yıllık Ortalama Net
-        </button>
         <button type="button" data-net-submode="fixed"
-          class="net-submode-btn min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition">
+          class="net-submode-btn min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition">
           Her Ay Sabit Net
+        </button>
+        <button type="button" data-net-submode="avg"
+          class="net-submode-btn min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition">
+          Yıllık Ortalama Net
         </button>
       </div>
 
       <div class="space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <label for="inputTargetNet" id="labelTargetNet" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
-            Hedef Aylık Ortalama Net Maaş (TL)
+            Aylık Net Maaş (TL)
           </label>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" data-net-preset="100000"
@@ -365,7 +366,7 @@
         </div>
 
         <div class="relative">
-          <input id="inputTargetNet" type="text" inputmode="decimal" value="" placeholder="Örn: 150.000"
+          <input id="inputTargetNet" type="text" inputmode="decimal" value="" placeholder="Örn: 100.000"
             class="w-full h-14 pl-4 pr-12 text-2xl sm:text-3xl font-extrabold tabular-nums rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
           <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xl font-bold text-slate-400">₺</span>
         </div>
@@ -375,7 +376,7 @@
         <label class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 cursor-pointer">
           <div>
             <span class="block text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">Otomatik BES (%3)</span>
-            <span class="block text-[11px] text-slate-500 dark:text-slate-400">BES kesintisi sonrası hedef net</span>
+            <span class="block text-[11px] text-slate-500 dark:text-slate-400">BES kesintisi sonrası ele geçen net</span>
           </div>
           <div class="relative inline-flex items-center shrink-0">
             <input id="toggleBesNet" type="checkbox" class="sr-only peer" />
@@ -383,7 +384,7 @@
           </div>
         </label>
 
-        <div id="wrapSalaryCountNet" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex flex-col justify-center transition-opacity">
+        <div id="wrapSalaryCountNet" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex flex-col justify-center">
           <label for="selectSalaryCountNet" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Yıllık Maaş Sayısı</label>
           <select id="selectSalaryCountNet"
             class="w-full bg-transparent text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 focus:outline-none pt-0.5 cursor-pointer">
@@ -397,7 +398,7 @@
       <!-- Solved Gross Result Highlight -->
       <div class="rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-md">
         <div>
-          <span id="solvedGrossLabel" class="text-xs font-semibold uppercase tracking-wider text-blue-100">Gereken Sabit Aylık Brüt Maaş</span>
+          <span id="solvedGrossLabel" class="text-xs font-semibold uppercase tracking-wider text-blue-100">Aylık Ortalama Brüt Maaş</span>
           <div id="solvedGrossSub" class="text-xs text-blue-100/90 mt-0.5 tabular-nums">Yıllık Toplam Brüt: 0,00 ₺</div>
         </div>
         <div id="solvedGrossValue" class="text-2xl sm:text-3xl font-extrabold tabular-nums">0,00 ₺</div>
@@ -478,8 +479,8 @@
       <div class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 4.5v15c5 0 9-3.3 9-8M5.5 10.5l9-2.8M5.5 14.2l9-2.8" />
             </svg>
           </div>
           <div class="min-w-0">
@@ -779,7 +780,7 @@
               <span class="w-6 h-6 rounded-lg bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-xs font-extrabold">A</span>
               Teklif A
             </span>
-            <div class="bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl inline-flex gap-0.5" role="group" aria-label="Teklif A Maaş Türü">
+            <div class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-0.5 rounded-xl inline-flex gap-0.5" role="group" aria-label="Teklif A Maaş Türü">
               <button type="button" data-cmp-offer="A" data-cmp-type="gross"
                 class="cmp-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition">
                 Brüt
@@ -828,7 +829,7 @@
               <span class="w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-xs font-extrabold">B</span>
               Teklif B
             </span>
-            <div class="bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl inline-flex gap-0.5" role="group" aria-label="Teklif B Maaş Türü">
+            <div class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-0.5 rounded-xl inline-flex gap-0.5" role="group" aria-label="Teklif B Maaş Türü">
               <button type="button" data-cmp-offer="B" data-cmp-type="gross"
                 class="cmp-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
                 Brüt
@@ -1021,7 +1022,7 @@
       // =========================================================================
       let params = loadParams();
       let currentMode = 'grossToNet'; // 'grossToNet' | 'netToGross' | 'compare'
-      let netSubMode = 'avg';         // 'avg' | 'fixed'
+      let netSubMode = 'fixed';       // 'fixed' | 'avg'
       let cmpTypeA = 'gross';         // 'gross' | 'net'
       let cmpTypeB = 'gross';         // 'gross' | 'net'
       let employerRate = 0.2275;      // 0.2275 | 0.1875 | 0.1775
@@ -2097,15 +2098,25 @@
             lastResult = res;
             lastBaselineResult = baselineRes;
           } else if (currentMode === 'netToGross') {
-            const targetTotalNet = parseTurkishNumber(document.getElementById('inputTargetNet').value);
+            const inputNet = parseTurkishNumber(document.getElementById('inputTargetNet').value);
             besEnabled = document.getElementById('toggleBesNet').checked;
             const salaryCount = parseInt(document.getElementById('selectSalaryCountNet').value, 10) || 12;
 
-            const targetPayrollNet = Math.max(0, targetTotalNet - monthlyAllowance);
             const solverOpts = { bes: besEnabled, disabilityDeduction: disInfo.deduction };
 
-            if (netSubMode === 'avg') {
-              const solvedBaseGross = solveGrossForAverageNet(targetPayrollNet, salaryCount, solverOpts);
+            if (netSubMode === 'fixed') {
+              const netSchedule = buildMonthlyGrossArray(inputNet, salaryCount, false, null);
+              grossArr = solveGrossArrayForMonthlyNets(netSchedule, solverOpts);
+              const totalGross = grossArr.reduce((a, b) => a + b, 0);
+              document.getElementById('solvedGrossLabel').textContent = salaryCount === 12
+                ? 'Aylık Ortalama Brüt Maaş'
+                : `Aylık Ortalama Brüt (${salaryCount} Maaş)`;
+              document.getElementById('solvedGrossValue').textContent = tl(totalGross / 12);
+              document.getElementById('solvedGrossSub').textContent = grossArr[0] > 0
+                ? `Ocak: ${tl(grossArr[0])} → Aralık: ${tl(grossArr[11])} • Toplam: ${tl(totalGross)}`
+                : 'Yıllık Toplam Brüt: 0,00 ₺';
+            } else {
+              const solvedBaseGross = solveGrossForAverageNet(inputNet, salaryCount, solverOpts);
               grossArr = buildMonthlyGrossArray(solvedBaseGross, salaryCount, false, null);
 
               document.getElementById('solvedGrossLabel').textContent = salaryCount === 12
@@ -2114,14 +2125,6 @@
               document.getElementById('solvedGrossValue').textContent = tl(solvedBaseGross);
               const totalGross = grossArr.reduce((a, b) => a + b, 0);
               document.getElementById('solvedGrossSub').textContent = `Yıllık Toplam Brüt: ${tl(totalGross)}`;
-            } else {
-              grossArr = solveGrossArrayForFixedNet(targetPayrollNet, solverOpts);
-              const totalGross = grossArr.reduce((a, b) => a + b, 0);
-              document.getElementById('solvedGrossLabel').textContent = 'Aylık Ortalama Brüt (Her Ay Sabit Net)';
-              document.getElementById('solvedGrossValue').textContent = tl(totalGross / 12);
-              document.getElementById('solvedGrossSub').textContent = grossArr[0] > 0
-                ? `Ocak: ${tl(grossArr[0])} → Aralık: ${tl(grossArr[11])}`
-                : 'Yıllık Toplam Brüt: 0,00 ₺';
             }
 
             lastResult = calculateAnnualPayroll(grossArr, {
@@ -2489,11 +2492,9 @@
                 ? 'net-submode-btn min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition'
                 : 'net-submode-btn min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition';
             });
-            document.getElementById('labelTargetNet').textContent = netSubMode === 'avg'
-              ? 'Hedef Aylık Ortalama Net Maaş (TL)'
-              : 'Her Ay Sabit Ele Geçen Net Maaş (TL)';
-            document.getElementById('wrapSalaryCountNet').classList.toggle('opacity-50', netSubMode === 'fixed');
-            document.getElementById('selectSalaryCountNet').disabled = netSubMode === 'fixed';
+            document.getElementById('labelTargetNet').textContent = netSubMode === 'fixed'
+              ? 'Aylık Net Maaş (TL)'
+              : 'Yıllık Ortalama Net Maaş (TL)';
             recalculate();
           });
         });

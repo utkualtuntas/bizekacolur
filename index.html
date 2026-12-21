@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>MaaşMatik 2026 — 2026 Türkiye Bordro &amp; Vergi Hesaplayıcı</title>
+  <meta name="theme-color" content="#2563eb" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -38,7 +39,7 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
-    /* Smooth accordion animation */
+    /* Smooth CSS grid accordion transitions */
     .accordion-content {
       display: grid;
       grid-template-rows: 0fr;
@@ -50,7 +51,7 @@
     .accordion-inner {
       overflow: hidden;
     }
-    /* Custom subtle scrollbars */
+    /* Subtle scrollbars */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -65,7 +66,7 @@
     .dark ::-webkit-scrollbar-thumb {
       background: rgba(71, 85, 105, 0.6);
     }
-    /* Hide number input arrows */
+    /* Remove native number spinners */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -108,11 +109,9 @@
         <!-- Dark Mode Toggle -->
         <button id="btnThemeToggle" type="button" aria-label="Tema Değiştir"
           class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition active:scale-95">
-          <!-- Sun icon (shown in dark mode) -->
           <svg id="iconSun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
-          <!-- Moon icon (shown in light mode) -->
           <svg id="iconMoon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
@@ -188,9 +187,7 @@
         </div>
       </div>
 
-      <!-- ========================================================= -->
-      <!-- ZAM ORANI HESAPLA / SİMÜLATÖR                             -->
-      <!-- ========================================================= -->
+      <!-- ZAM ORANI HESAPLA / SİMÜLATÖR -->
       <div class="border border-indigo-200/80 dark:border-indigo-900/60 rounded-2xl overflow-hidden bg-indigo-50/30 dark:bg-indigo-950/15">
         <div class="px-4 py-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -214,7 +211,6 @@
           <div class="accordion-inner">
             <div class="p-4 pt-3 border-t border-indigo-100 dark:border-indigo-900/50 space-y-4 bg-white/80 dark:bg-slate-900/80">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Zam Oranı Input -->
                 <div>
                   <label for="inputRaisePercent" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Zam Oranı (%)</label>
                   <div class="relative">
@@ -223,8 +219,6 @@
                     <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">%</span>
                   </div>
                 </div>
-
-                <!-- Zam Başlangıç Ayı -->
                 <div>
                   <label for="selectRaiseStartMonth" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Zam Başlangıç Ayı</label>
                   <select id="selectRaiseStartMonth" class="w-full h-11 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-semibold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -244,13 +238,11 @@
                 </div>
               </div>
 
-              <!-- Apply Raise to Allowances Checkbox -->
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 cursor-pointer">
                 <input id="toggleRaiseAllowances" type="checkbox" class="w-4 h-4 accent-indigo-600 rounded" />
                 <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Net yardımlara da aynı zam oranını uygula</span>
               </label>
 
-              <!-- Quick Raise Presets -->
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" data-raise-preset="15" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%15</button>
                 <button type="button" data-raise-preset="20" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%20</button>
@@ -260,7 +252,6 @@
                 <button type="button" data-raise-preset="50" class="preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums">+%50</button>
               </div>
 
-              <!-- Live Old vs Raised Comparison Card -->
               <div class="rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 p-4 text-white space-y-3 shadow-sm">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 tabular-nums">
                   <div class="bg-white/10 rounded-xl p-3">
@@ -283,11 +274,10 @@
                   </div>
                 </div>
                 <div id="raiseRealNetHighlight" class="text-xs bg-slate-950/25 rounded-lg px-3 py-2 text-indigo-50 leading-relaxed">
-                  <!-- Populated by JS -->
+                  Zam etkisini görmek için yukarıdan mevcut brüt maaşınızı girin.
                 </div>
               </div>
 
-              <!-- Apply as Base Gross Button -->
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <span class="text-[11px] text-slate-500 dark:text-slate-400">
                   Tablo ve grafik şu an zamlı senaryoya göre hesaplanıyor.
@@ -328,9 +318,7 @@
                   Tümünü Temizle
                 </button>
               </div>
-              <div id="customMonthsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                <!-- Populated by JS -->
-              </div>
+              <div id="customMonthsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
             </div>
           </div>
         </div>
@@ -341,7 +329,6 @@
     <!-- MODE 2: NETTEN BRÜTE INPUT CARD                           -->
     <!-- ========================================================= -->
     <section id="panelNetToGross" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-5">
-      <!-- Sub-mode toggle -->
       <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl grid grid-cols-2 gap-1">
         <button type="button" data-net-submode="avg"
           class="net-submode-btn min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition">
@@ -372,7 +359,6 @@
         </div>
       </div>
 
-      <!-- Options Row -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
         <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 cursor-pointer min-h-[52px]">
           <div>
@@ -395,7 +381,7 @@
         </div>
       </div>
 
-      <!-- Prominent Required Gross Result Banner -->
+      <!-- Required Gross Result Banner -->
       <div class="rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 p-4 sm:p-5 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <span id="solvedGrossLabel" class="text-xs font-semibold uppercase tracking-wider text-blue-100">Gereken Sabit Aylık Brüt Maaş</span>
@@ -408,7 +394,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SHARED: SEÇMELİ ENGELLİ VERGİ İNDİRİMİ BÖLÜMÜ (MOD 1 & 2) -->
+    <!-- SHARED: SEÇMELİ ENGELLİ VERGİ İNDİRİMİ (MOD 1 & 2)        -->
     <!-- ========================================================= -->
     <section id="panelDisability" class="bg-white dark:bg-slate-900 rounded-2xl border border-teal-200/80 dark:border-teal-900/60 shadow-sm overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
@@ -433,7 +419,6 @@
         <div class="accordion-inner">
           <div class="p-4 sm:p-5 pt-3 border-t border-teal-100 dark:border-teal-900/50 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-              <!-- Percentage Input + Quick Buttons -->
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-3">
                   <label for="inputDisabilityRate" class="text-xs font-semibold text-slate-600 dark:text-slate-400">Engellilik Oranı (%)</label>
@@ -454,7 +439,6 @@
                 </div>
               </div>
 
-              <!-- Auto Degree Badge + Benefit Summary -->
               <div class="space-y-2">
                 <div id="disabilityDegreeBadge" class="px-3 py-2 rounded-xl text-xs font-bold bg-teal-50 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 border border-teal-200 dark:border-teal-800">
                   3. Derece Engellilik İndirimi (3.000 TL/ay matrah indirimi)
@@ -477,7 +461,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SHARED: YAN HAKLAR / NET YARDIMLAR MODÜLÜ (MOD 1 & 2)     -->
+    <!-- SHARED: YAN HAKLAR / NET YARDIMLAR (MOD 1 & 2)            -->
     <!-- ========================================================= -->
     <section id="panelAllowances" class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/60 shadow-sm overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
@@ -508,7 +492,6 @@
               Buraya eklenen yardımlar SGK ve gelir vergisi kesintisi olmadan doğrudan aylık net gelirinize eklenir.
             </div>
 
-            <!-- Preset Allowance Inputs -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <!-- Yemek Yardımı -->
               <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 space-y-2">
@@ -519,11 +502,10 @@
                   </button>
                 </div>
                 <div class="relative">
-                  <input id="inputAllowanceMeal" type="text" inputmode="decimal" value="0" placeholder="0"
+                  <input id="inputAllowanceMeal" type="text" inputmode="decimal" value="" placeholder="0"
                     class="w-full h-10 pl-3 pr-8 text-sm font-bold tabular-nums rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                   <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">₺</span>
                 </div>
-                <!-- Mini Meal Calculator -->
                 <div id="mealCalcBox" class="hidden pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
                   <div class="grid grid-cols-2 gap-1.5">
                     <div>
@@ -545,7 +527,7 @@
               <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 space-y-2">
                 <label for="inputAllowanceTransport" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">🚌 Yol / Ulaşım Yardımı</label>
                 <div class="relative">
-                  <input id="inputAllowanceTransport" type="text" inputmode="decimal" value="0" placeholder="0"
+                  <input id="inputAllowanceTransport" type="text" inputmode="decimal" value="" placeholder="0"
                     class="w-full h-10 pl-3 pr-8 text-sm font-bold tabular-nums rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                   <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">₺</span>
                 </div>
@@ -555,7 +537,7 @@
               <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 space-y-2">
                 <label for="inputAllowanceHome" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">🏠 Ev / Home-Office</label>
                 <div class="relative">
-                  <input id="inputAllowanceHome" type="text" inputmode="decimal" value="0" placeholder="0"
+                  <input id="inputAllowanceHome" type="text" inputmode="decimal" value="" placeholder="0"
                     class="w-full h-10 pl-3 pr-8 text-sm font-bold tabular-nums rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                   <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">₺</span>
                 </div>
@@ -564,9 +546,7 @@
 
             <!-- Custom Allowance Items -->
             <div class="space-y-2">
-              <div id="customAllowancesList" class="space-y-2">
-                <!-- Populated by JS -->
-              </div>
+              <div id="customAllowancesList" class="space-y-2"></div>
               <button id="btnAddCustomAllowance" type="button"
                 class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-dashed border-emerald-400 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs font-semibold transition">
                 <span>+ Özel Yardım Kalemi Ekle</span>
@@ -594,9 +574,8 @@
     <!-- ========================================================= -->
     <div id="resultsContainer" class="space-y-5">
 
-      <!-- KPI Summary Grid (2x2 on mobile, 4 cols on desktop) -->
+      <!-- KPI Summary Grid -->
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <!-- KPI 1: Aylık Ortalama Net -->
         <div class="col-span-2 sm:col-span-1 bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-4 flex flex-col justify-between">
           <div class="flex items-center justify-between gap-2">
             <span id="kpiAvgNetTitle" class="text-xs font-semibold text-emerald-800 dark:text-emerald-300">Aylık Ortalama Net</span>
@@ -606,7 +585,6 @@
           <span id="kpiAvgNetSub" class="text-[11px] text-emerald-700/75 dark:text-emerald-400/75 mt-1">12 aylık net ortalama</span>
         </div>
 
-        <!-- KPI 2: En Yüksek / En Düşük -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
           <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">En Yüksek / En Düşük</span>
           <div class="mt-2 space-y-1">
@@ -621,14 +599,12 @@
           </div>
         </div>
 
-        <!-- KPI 3: Yıllık Toplam Net -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
           <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Yıllık Toplam Net</span>
           <div id="kpiTotalNet" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-2">0,00 ₺</div>
           <span id="kpiTotalGrossSub" class="text-[11px] text-slate-400 dark:text-slate-500 tabular-nums mt-1">Brüt: 0,00 ₺</span>
         </div>
 
-        <!-- KPI 4: Yıllık Toplam Kesinti -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
           <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Yıllık Toplam Kesinti</span>
           <div id="kpiTotalDeductions" class="text-lg sm:text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums mt-2">0,00 ₺</div>
@@ -636,14 +612,13 @@
         </div>
       </section>
 
-      <!-- Interactive SVG Bar Chart + Annual Distribution Bar -->
+      <!-- Interactive SVG Bar Chart + Stacked Distribution Bar -->
       <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Aylık Net Maaş &amp; Vergi Dilimi Grafiği</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400">Detay için çubukların üzerine dokunun veya gelin</p>
           </div>
-          <!-- Legend -->
           <div class="flex flex-wrap items-center gap-2 text-[11px] font-medium">
             <span id="legendOldNet" class="hidden inline-flex items-center gap-1 mr-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800"><span class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-500"></span>Eski Net</span>
             <span id="legendAllowance" class="hidden inline-flex items-center gap-1 mr-1 px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300"><span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>Net Yardım</span>
@@ -655,26 +630,18 @@
           </div>
         </div>
 
-        <!-- SVG Chart Container -->
         <div class="relative w-full" id="chartWrapper">
           <svg id="monthlyBarChart" class="w-full h-52 sm:h-60 overflow-visible" viewBox="0 0 640 220" preserveAspectRatio="none"></svg>
-          <!-- Floating Tooltip -->
-          <div id="chartTooltip" class="pointer-events-none hidden absolute z-20 bg-slate-900 dark:bg-slate-800 text-white text-xs rounded-xl px-3 py-2 shadow-lg border border-slate-700 whitespace-nowrap">
-          </div>
+          <div id="chartTooltip" class="pointer-events-none hidden absolute z-20 bg-slate-900 dark:bg-slate-800 text-white text-xs rounded-xl px-3 py-2 shadow-lg border border-slate-700 whitespace-nowrap"></div>
         </div>
 
-        <!-- Stacked Distribution Bar -->
         <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
             <span>Yıllık Brüt Dağılımı</span>
-            <span id="distNetPercentLabel" class="text-emerald-600 dark:text-emerald-400 tabular-nums">Net %67,0</span>
+            <span id="distNetPercentLabel" class="text-emerald-600 dark:text-emerald-400 tabular-nums">Net %0,0</span>
           </div>
-          <div id="stackedBar" class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-100 dark:bg-slate-800">
-            <!-- Populated by JS -->
-          </div>
-          <div id="stackedLegend" class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-            <!-- Populated by JS -->
-          </div>
+          <div id="stackedBar" class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-100 dark:bg-slate-800"></div>
+          <div id="stackedLegend" class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums"></div>
         </div>
       </section>
 
@@ -696,18 +663,16 @@
         </button>
       </div>
 
-      <!-- Monthly Breakdown: Mobile Accordion Cards (< 768px) -->
+      <!-- Mobile Accordion Cards -->
       <section class="md:hidden space-y-2.5">
         <div class="flex items-center justify-between px-1">
           <h2 class="text-sm font-bold text-slate-900 dark:text-white">Aylık Bordro Dökümü</h2>
           <span class="text-[11px] text-slate-500 dark:text-slate-400">Detay için aya dokunun</span>
         </div>
-        <div id="mobileAccordionList" class="space-y-2">
-          <!-- Populated by JS -->
-        </div>
+        <div id="mobileAccordionList" class="space-y-2"></div>
       </section>
 
-      <!-- Monthly Breakdown: Desktop Full Table (>= 768px) -->
+      <!-- Desktop Full Table -->
       <section class="hidden md:block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
         <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <h2 class="text-base font-bold text-slate-900 dark:text-white">2026 Aylık Bordro Tablosu</h2>
@@ -731,12 +696,8 @@
                 <th id="thTotalNetCol" class="py-3 px-4 font-semibold text-right text-emerald-800 dark:text-emerald-300 hidden">Toplam Ele Geçen</th>
               </tr>
             </thead>
-            <tbody id="desktopTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 tabular-nums">
-              <!-- Populated by JS -->
-            </tbody>
-            <tfoot id="desktopTableFoot" class="bg-slate-50/90 dark:bg-slate-800/50 border-t-2 border-slate-200 dark:border-slate-700 font-bold tabular-nums">
-              <!-- Populated by JS -->
-            </tfoot>
+            <tbody id="desktopTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 tabular-nums"></tbody>
+            <tfoot id="desktopTableFoot" class="bg-slate-50/90 dark:bg-slate-800/50 border-t-2 border-slate-200 dark:border-slate-700 font-bold tabular-nums"></tfoot>
           </table>
         </div>
       </section>
@@ -759,7 +720,6 @@
         <div id="employerAccordion" class="accordion-content">
           <div class="accordion-inner">
             <div class="p-4 sm:p-5 border-t border-slate-100 dark:border-slate-800 space-y-4">
-              <!-- Incentive Selector -->
               <div class="flex flex-wrap gap-2">
                 <button type="button" data-incentive="0.2275" class="incentive-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-500 transition">
                   Teşviksiz (%22,75)
@@ -825,13 +785,13 @@
             </div>
             <div>
               <label for="cmpBonusA" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Yıllık Ek Prim (Brüt)</label>
-              <input id="cmpBonusA" type="text" inputmode="decimal" value="0"
+              <input id="cmpBonusA" type="text" inputmode="decimal" value="" placeholder="0"
                 class="w-full h-11 px-3 text-sm font-bold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
           <div>
             <label for="cmpAllowA" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Aylık Net Yardımlar (Yemek/Yol/Ev vb.)</label>
-            <input id="cmpAllowA" type="text" inputmode="decimal" value="0"
+            <input id="cmpAllowA" type="text" inputmode="decimal" value="" placeholder="0"
               class="w-full h-11 px-3 text-sm font-bold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <label class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 cursor-pointer">
@@ -864,13 +824,13 @@
             </div>
             <div>
               <label for="cmpBonusB" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Yıllık Ek Prim (Brüt)</label>
-              <input id="cmpBonusB" type="text" inputmode="decimal" value="0"
+              <input id="cmpBonusB" type="text" inputmode="decimal" value="" placeholder="0"
                 class="w-full h-11 px-3 text-sm font-bold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
           </div>
           <div>
             <label for="cmpAllowB" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Aylık Net Yardımlar (Yemek/Yol/Ev vb.)</label>
-            <input id="cmpAllowB" type="text" inputmode="decimal" value="0"
+            <input id="cmpAllowB" type="text" inputmode="decimal" value="" placeholder="0"
               class="w-full h-11 px-3 text-sm font-bold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <label class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 cursor-pointer">
@@ -881,9 +841,7 @@
       </div>
 
       <!-- Winner Banner -->
-      <div id="cmpWinnerBanner" class="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-4 sm:p-5 shadow-md">
-        <!-- Populated by JS -->
-      </div>
+      <div id="cmpWinnerBanner" class="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-4 sm:p-5 shadow-md"></div>
 
       <!-- Comparison Table -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
@@ -897,9 +855,7 @@
                 <th class="py-3 px-4 font-semibold text-right">Fark (B − A)</th>
               </tr>
             </thead>
-            <tbody id="cmpTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums">
-              <!-- Populated by JS -->
-            </tbody>
+            <tbody id="cmpTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums"></tbody>
           </table>
         </div>
       </div>
@@ -1009,7 +965,7 @@
         'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
       ];
       const MONTHS_SHORT = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
-      const STORAGE_KEY_PARAMS = 'maasmatik_2026_params_v2';
+      const STORAGE_KEY_PARAMS = 'maasmatik_2026_params_v3';
       const STORAGE_KEY_THEME = 'maasmatik_2026_theme';
 
       const DEFAULT_PARAMS_2026 = {
@@ -1030,7 +986,25 @@
       };
 
       // =========================================================================
-      // 2. NUMBER & CURRENCY FORMATTERS (TR LOCALE)
+      // 2. APPLICATION STATE
+      // =========================================================================
+      let params = loadParams();
+      let currentMode = 'grossToNet'; // 'grossToNet' | 'netToGross' | 'compare'
+      let netSubMode = 'avg';         // 'avg' | 'fixed'
+      let employerRate = 0.2275;      // 0.2275 | 0.1875 | 0.1775
+      let lastResult = null;
+      let lastBaselineResult = null;
+      let toastTimer = null;
+
+      // Custom monthly overrides/bonuses (12 entries)
+      const customMonths = Array.from({ length: 12 }, () => ({ bonus: 0, overrideGross: 0 }));
+
+      // Dynamic custom allowance items
+      let customAllowances = [];
+      let customAllowanceIdSeq = 1;
+
+      // =========================================================================
+      // 3. FORMATTERS & UTILITIES
       // =========================================================================
       const fmtCurrency = new Intl.NumberFormat('tr-TR', {
         minimumFractionDigits: 2,
@@ -1045,9 +1019,6 @@
         return fmtCurrency.format(num) + ' ₺';
       }
 
-      /**
-       * Parses Turkish formatted number strings like "144.000,50" or "144000.50" into JS float.
-       */
       function parseTurkishNumber(raw) {
         if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0;
         if (!raw) return 0;
@@ -1058,7 +1029,6 @@
         } else if (str.includes(',')) {
           str = str.replace(',', '.');
         } else if (str.includes('.')) {
-          // If multiple dots or exactly 3 digits after last dot, treat dots as thousand separators
           const parts = str.split('.');
           if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) {
             str = str.replace(/\./g, '');
@@ -1069,7 +1039,7 @@
       }
 
       function formatInputDisplay(num) {
-        if (!Number.isFinite(num) || num === 0) return '0';
+        if (!Number.isFinite(num) || num <= 0) return '';
         const isInt = Math.abs(num - Math.round(num)) < 0.005;
         return isInt ? fmtInt.format(Math.round(num)) : fmtCurrency.format(num);
       }
@@ -1077,8 +1047,7 @@
       function attachSmartNumberInput(inputEl, onChange) {
         if (!inputEl) return;
         inputEl.addEventListener('input', () => {
-          const val = parseTurkishNumber(inputEl.value);
-          onChange(val);
+          onChange(parseTurkishNumber(inputEl.value));
         });
         inputEl.addEventListener('blur', () => {
           const val = parseTurkishNumber(inputEl.value);
@@ -1089,23 +1058,471 @@
           if (val === 0) inputEl.value = '';
         });
       }
-// ... existing code ... -->
-        document.getElementById('kpiNetRatio').textContent = '%' + res.netRatio.toFixed(1).replace('.', ',');
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      function cloneDefaultParams() {
+        return {
+          ...DEFAULT_PARAMS_2026,
+          brackets: DEFAULT_PARAMS_2026.brackets.map(b => ({ ...b })),
+          disability: { ...DEFAULT_PARAMS_2026.disability }
+        };
+      }
+
+      function loadParams() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY_PARAMS);
+          if (!saved) return cloneDefaultParams();
+          const parsed = JSON.parse(saved);
+          const merged = cloneDefaultParams();
+          if (parsed.minWageGross > 0) merged.minWageGross = Number(parsed.minWageGross);
+          if (parsed.sgkCeiling > 0) merged.sgkCeiling = Number(parsed.sgkCeiling);
+          if (Array.isArray(parsed.brackets) && parsed.brackets.length === 5) {
+            merged.brackets = parsed.brackets.map((b, i) => ({
+              limit: i === 4 ? Infinity : Number(b.limit),
+              rate: DEFAULT_PARAMS_2026.brackets[i].rate
+            }));
+          }
+          if (parsed.disability) {
+            merged.disability = {
+              0: 0,
+              3: Number(parsed.disability[3]) || 3000,
+              2: Number(parsed.disability[2]) || 7000,
+              1: Number(parsed.disability[1]) || 12000
+            };
+          }
+          return merged;
+        } catch (err) {
+          return cloneDefaultParams();
+        }
+      }
+
+      function saveParamsToStorage(p) {
+        try {
+          const serializable = {
+            ...p,
+            brackets: p.brackets.map(b => ({ limit: Number.isFinite(b.limit) ? b.limit : null, rate: b.rate }))
+          };
+          localStorage.setItem(STORAGE_KEY_PARAMS, JSON.stringify(serializable));
+        } catch (err) {
+          // Ignore storage quota / private mode errors
+        }
+      }
+
+      // =========================================================================
+      // 4. CORE TURKISH 2026 PAYROLL & TAX ENGINE
+      // =========================================================================
+
+      /**
+       * Computes progressive income tax for an incremental taxable base `amount`
+       * starting from cumulative base `prevCum`.
+       */
+      function computeProgressiveTax(prevCum, amount, brackets) {
+        if (amount <= 0) return { tax: 0, ratesUsed: [brackets[0].rate], topRate: brackets[0].rate };
+        let remaining = amount;
+        let cursor = prevCum;
+        let totalTax = 0;
+        const ratesUsed = [];
+
+        for (let i = 0; i < brackets.length && remaining > 1e-9; i++) {
+          const b = brackets[i];
+          if (cursor >= b.limit) continue;
+          const room = b.limit - cursor;
+          const slice = Math.min(remaining, room);
+          totalTax += slice * b.rate;
+          ratesUsed.push(b.rate);
+          cursor += slice;
+          remaining -= slice;
+        }
+
+        const topRate = ratesUsed.length ? ratesUsed[ratesUsed.length - 1] : brackets[0].rate;
+        return { tax: totalTax, ratesUsed, topRate };
+      }
+
+      /**
+       * Computes the 12 monthly statutory minimum wage income tax & stamp tax exemptions.
+       */
+      function computeMinWageExemptions(p) {
+        const minMatrah = p.minWageGross * (1 - p.sgkEmployeeRate - p.unempEmployeeRate);
+        const minStamp = p.minWageGross * p.stampTaxRate;
+        const exemptions = [];
+        let cumMin = 0;
+        for (let m = 0; m < 12; m++) {
+          const { tax } = computeProgressiveTax(cumMin, minMatrah, p.brackets);
+          cumMin += minMatrah;
+          exemptions.push({ gv: tax, stamp: minStamp });
+        }
+        return exemptions;
+      }
+
+      /**
+       * Resolves disability degree (0, 3, 2, 1) and monthly matrah deduction from percentage.
+       */
+      function getDisabilityInfo() {
+        const enabled = document.getElementById('toggleDisability').checked;
+        const rate = Math.max(0, Math.min(100, parseInt(document.getElementById('inputDisabilityRate').value, 10) || 0));
+        if (!enabled || rate < 40) {
+          return { enabled, rate, degree: 0, deduction: 0 };
+        }
+        if (rate >= 80) return { enabled, rate, degree: 1, deduction: params.disability[1] };
+        if (rate >= 60) return { enabled, rate, degree: 2, deduction: params.disability[2] };
+        return { enabled, rate, degree: 3, deduction: params.disability[3] };
+      }
+
+      /**
+       * Returns active monthly net allowance breakdown.
+       */
+      function getAllowancesTotal() {
+        const enabled = document.getElementById('toggleAllowances').checked;
+        if (!enabled) return 0;
+        const meal = parseTurkishNumber(document.getElementById('inputAllowanceMeal').value);
+        const transport = parseTurkishNumber(document.getElementById('inputAllowanceTransport').value);
+        const home = parseTurkishNumber(document.getElementById('inputAllowanceHome').value);
+        const customSum = customAllowances.reduce((acc, item) => acc + (item.amount || 0), 0);
+        return meal + transport + home + customSum;
+      }
+
+      /**
+       * Builds 12-month gross array from base gross, salary count (12/14/16),
+       * optional raise simulator, and optional monthly custom overrides/bonuses.
+       */
+      function buildMonthlyGrossArray(baseGross, salaryCount, useCustomOverrides, raiseOpts) {
+        const bonusMonths = salaryCount === 14 ? [5, 11] : salaryCount === 16 ? [2, 5, 8, 11] : [];
+        const arr = [];
+        for (let i = 0; i < 12; i++) {
+          let monthBase = baseGross;
+          if (useCustomOverrides && customMonths[i].overrideGross > 0) {
+            monthBase = customMonths[i].overrideGross;
+          }
+          if (raiseOpts && raiseOpts.enabled && i >= raiseOpts.startMonth) {
+            monthBase = monthBase * (1 + raiseOpts.percent / 100);
+          }
+          const extraSalary = bonusMonths.includes(i) ? monthBase : 0;
+          const customBonus = useCustomOverrides ? customMonths[i].bonus : 0;
+          arr.push(monthBase + extraSalary + customBonus);
+        }
+        return arr;
+      }
+
+      function buildMonthlyAllowanceArray(baseMonthlyAllowance, raiseOpts) {
+        const arr = [];
+        for (let i = 0; i < 12; i++) {
+          let val = baseMonthlyAllowance;
+          if (raiseOpts && raiseOpts.enabled && raiseOpts.applyToAllowances && i >= raiseOpts.startMonth) {
+            val = val * (1 + raiseOpts.percent / 100);
+          }
+          arr.push(val);
+        }
+        return arr;
+      }
+
+      /**
+       * Calculates a single month's payroll given gross, prior cumulative matrah,
+       * month index, BES flag, disability deduction, and monthly net allowance.
+       */
+      function calculateSingleMonth(gross, prevCumMatrah, monthIdx, opts, p, minExemptions) {
+        if (gross <= 0) {
+          const allow = opts.allowance || 0;
+          return {
+            monthIdx,
+            month: MONTHS[monthIdx],
+            monthShort: MONTHS_SHORT[monthIdx],
+            gross: 0,
+            sgkBase: 0,
+            sgk: 0,
+            unemp: 0,
+            disabilityDeduction: 0,
+            matrah: 0,
+            cumMatrah: prevCumMatrah,
+            bracketLabel: '%15',
+            topRate: 0.15,
+            rawGv: 0,
+            gvExemption: 0,
+            payableGv: 0,
+            rawStamp: 0,
+            stampExemption: 0,
+            payableStamp: 0,
+            bes: 0,
+            totalDeductions: 0,
+            net: 0,
+            allowance: allow,
+            totalNet: allow
+          };
+        }
+
+        const sgkBase = Math.min(gross, p.sgkCeiling);
+        const sgk = sgkBase * p.sgkEmployeeRate;
+        const unemp = sgkBase * p.unempEmployeeRate;
+        const rawMatrah = Math.max(0, gross - sgk - unemp);
+        const disDed = Math.min(rawMatrah, opts.disabilityDeduction || 0);
+        const matrah = Math.max(0, rawMatrah - disDed);
+
+        const taxInfo = computeProgressiveTax(prevCumMatrah, matrah, p.brackets);
+        const cumMatrah = prevCumMatrah + matrah;
+
+        const ex = minExemptions[monthIdx];
+        const gvExemption = Math.min(taxInfo.tax, ex.gv);
+        const payableGv = Math.max(0, taxInfo.tax - gvExemption);
+
+        const rawStamp = gross * p.stampTaxRate;
+        const stampExemption = Math.min(rawStamp, ex.stamp);
+        const payableStamp = Math.max(0, rawStamp - stampExemption);
+
+        const bes = opts.bes ? gross * p.besRate : 0;
+        const totalDeductions = sgk + unemp + payableGv + payableStamp + bes;
+        const net = Math.max(0, gross - totalDeductions);
+        const allowance = opts.allowance || 0;
+        const totalNet = net + allowance;
+
+        const uniqueRates = [...new Set(taxInfo.ratesUsed)];
+        const bracketLabel = uniqueRates.length > 1
+          ? '%' + Math.round(uniqueRates[0] * 100) + ' - %' + Math.round(uniqueRates[uniqueRates.length - 1] * 100)
+          : '%' + Math.round(uniqueRates[0] * 100);
+
+        return {
+          monthIdx,
+          month: MONTHS[monthIdx],
+          monthShort: MONTHS_SHORT[monthIdx],
+          gross,
+          sgkBase,
+          sgk,
+          unemp,
+          disabilityDeduction: disDed,
+          matrah,
+          cumMatrah,
+          bracketLabel,
+          topRate: taxInfo.topRate,
+          rawGv: taxInfo.tax,
+          gvExemption,
+          payableGv,
+          rawStamp,
+          stampExemption,
+          payableStamp,
+          bes,
+          totalDeductions,
+          net,
+          allowance,
+          totalNet
+        };
+      }
+
+      /**
+       * Calculates full 12-month payroll breakdown & summary statistics.
+       */
+      function calculateAnnualPayroll(monthlyGrossArr, opts = {}) {
+        const p = opts.params || params;
+        const minExemptions = computeMinWageExemptions(p);
+        const allowancesArr = Array.isArray(opts.allowancesArr)
+          ? opts.allowancesArr
+          : Array(12).fill(opts.monthlyAllowance || 0);
+
+        const months = [];
+        let cumMatrah = 0;
+
+        for (let i = 0; i < 12; i++) {
+          const row = calculateSingleMonth(
+            monthlyGrossArr[i] || 0,
+            cumMatrah,
+            i,
+            {
+              bes: !!opts.bes,
+              disabilityDeduction: opts.disabilityDeduction || 0,
+              allowance: allowancesArr[i] || 0
+            },
+            p,
+            minExemptions
+          );
+          cumMatrah = row.cumMatrah;
+          months.push(row);
+        }
+
+        const totals = months.reduce((acc, m) => {
+          acc.gross += m.gross;
+          acc.sgkBase += m.sgkBase;
+          acc.sgk += m.sgk;
+          acc.unemp += m.unemp;
+          acc.disabilityDeduction += m.disabilityDeduction;
+          acc.payableGv += m.payableGv;
+          acc.payableStamp += m.payableStamp;
+          acc.bes += m.bes;
+          acc.totalDeductions += m.totalDeductions;
+          acc.net += m.net;
+          acc.allowance += m.allowance;
+          acc.combinedNet += m.totalNet;
+          return acc;
+        }, {
+          gross: 0, sgkBase: 0, sgk: 0, unemp: 0, disabilityDeduction: 0,
+          payableGv: 0, payableStamp: 0, bes: 0, totalDeductions: 0,
+          net: 0, allowance: 0, combinedNet: 0
+        });
+
+        const hasAllow = totals.allowance > 0;
+        let maxRow = months[0];
+        let minRow = months[0];
+        months.forEach(m => {
+          const val = hasAllow ? m.totalNet : m.net;
+          const maxVal = hasAllow ? maxRow.totalNet : maxRow.net;
+          const minVal = hasAllow ? minRow.totalNet : minRow.net;
+          if (val > maxVal) maxRow = m;
+          if (val < minVal) minRow = m;
+        });
+
+        return {
+          months,
+          totals,
+          avgGross: totals.gross / 12,
+          avgNet: totals.net / 12,
+          avgAllowance: totals.allowance / 12,
+          avgCombinedNet: totals.combinedNet / 12,
+          netRatio: totals.gross > 0 ? (totals.net / totals.gross) * 100 : 0,
+          max: { month: maxRow.month, net: hasAllow ? maxRow.totalNet : maxRow.net },
+          min: { month: minRow.month, net: hasAllow ? minRow.totalNet : minRow.net },
+          besEnabled: !!opts.bes,
+          disabilityEnabled: (opts.disabilityDeduction || 0) > 0,
+          hasAllowances: hasAllow
+        };
+      }
+
+      /**
+       * Binary search solver: Finds fixed monthly gross required to achieve a target
+       * annual average payroll net (for 12, 14, or 16 salaries).
+       */
+      function solveGrossForAverageNet(targetAvgPayrollNet, salaryCount, opts) {
+        if (targetAvgPayrollNet <= 0) return 0;
+        let low = 0;
+        let high = Math.max(targetAvgPayrollNet * 3.2, 500000);
+        // Expand upper bound if needed
+        for (let guard = 0; guard < 12; guard++) {
+          const arr = buildMonthlyGrossArray(high, salaryCount, false, null);
+          const res = calculateAnnualPayroll(arr, { ...opts, monthlyAllowance: 0 });
+          if (res.avgNet >= targetAvgPayrollNet) break;
+          high *= 2;
+        }
+        for (let iter = 0; iter < 65; iter++) {
+          const mid = (low + high) / 2;
+          const arr = buildMonthlyGrossArray(mid, salaryCount, false, null);
+          const res = calculateAnnualPayroll(arr, { ...opts, monthlyAllowance: 0 });
+          if (res.avgNet < targetAvgPayrollNet) low = mid;
+          else high = mid;
+        }
+        return (low + high) / 2;
+      }
+
+      /**
+       * Month-by-month binary search solver: Finds monthly gross array required to
+       * achieve an exact fixed net every single month of 2026.
+       */
+      function solveGrossArrayForFixedNet(targetFixedPayrollNet, opts) {
+        if (targetFixedPayrollNet <= 0) return Array(12).fill(0);
+        const minExemptions = computeMinWageExemptions(params);
+        const grossArr = [];
+        let cumMatrah = 0;
+
+        for (let m = 0; m < 12; m++) {
+          let low = 0;
+          let high = Math.max(targetFixedPayrollNet * 3, 500000);
+          for (let guard = 0; guard < 12; guard++) {
+            const test = calculateSingleMonth(high, cumMatrah, m, { ...opts, allowance: 0 }, params, minExemptions);
+            if (test.net >= targetFixedPayrollNet) break;
+            high *= 2;
+          }
+          for (let iter = 0; iter < 65; iter++) {
+            const mid = (low + high) / 2;
+            const test = calculateSingleMonth(mid, cumMatrah, m, { ...opts, allowance: 0 }, params, minExemptions);
+            if (test.net < targetFixedPayrollNet) low = mid;
+            else high = mid;
+          }
+          const solved = (low + high) / 2;
+          const finalized = calculateSingleMonth(solved, cumMatrah, m, { ...opts, allowance: 0 }, params, minExemptions);
+          cumMatrah = finalized.cumMatrah;
+          grossArr.push(solved);
+        }
+        return grossArr;
+      }
+
+      // =========================================================================
+      // 5. COLOR & BADGE HELPERS
+      // =========================================================================
+      function getBracketColorHex(topRate) {
+        if (topRate <= 0.151) return '#10b981'; // emerald-500
+        if (topRate <= 0.201) return '#3b82f6'; // blue-500
+        if (topRate <= 0.271) return '#f59e0b'; // amber-500
+        if (topRate <= 0.351) return '#f97316'; // orange-500
+        return '#e11d48'; // rose-600
+      }
+
+      function getBracketBadgeClass(topRate) {
+        if (topRate <= 0.151) return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+        if (topRate <= 0.201) return 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300';
+        if (topRate <= 0.271) return 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300';
+        if (topRate <= 0.351) return 'bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300';
+        return 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300';
+      }
+
+      // =========================================================================
+      // 6. UI RENDERING FUNCTIONS
+      // =========================================================================
+      function renderKPIs(res) {
+        const hasAllow = res.hasAllowances;
         const hasAnyValue = res.totals.gross > 0 || hasAllow;
+
+        document.getElementById('kpiAvgNetTitle').textContent = hasAllow ? 'Aylık Ort. Toplam Gelir' : 'Aylık Ortalama Net';
+        document.getElementById('kpiAvgNet').textContent = tl(hasAllow ? res.avgCombinedNet : res.avgNet);
+        document.getElementById('kpiAvgNetSub').textContent = hasAllow
+          ? `Maaş: ${tl(res.avgNet)} + Yardım: ${tl(res.avgAllowance)}`
+          : '12 aylık net ortalama';
+        document.getElementById('kpiNetRatio').textContent = '%' + res.netRatio.toFixed(1).replace('.', ',');
+
         document.getElementById('kpiMaxMonth').textContent = hasAnyValue ? res.max.month : '—';
         document.getElementById('kpiMaxNet').textContent = tl(res.max.net);
         document.getElementById('kpiMinMonth').textContent = hasAnyValue ? res.min.month : '—';
         document.getElementById('kpiMinNet').textContent = tl(res.min.net);
+
         document.getElementById('kpiTotalNet').textContent = tl(hasAllow ? res.totals.combinedNet : res.totals.net);
-// ... existing code ... -->
-        const allNets = res.months.map(m => m.totalNet).concat(baselineRes ? baselineRes.months.map(m => m.totalNet) : []);
+        document.getElementById('kpiTotalGrossSub').textContent = hasAllow
+          ? `Brüt: ${tl(res.totals.gross)} • Yardım: ${tl(res.totals.allowance)}`
+          : `Brüt: ${tl(res.totals.gross)}`;
+        document.getElementById('kpiTotalDeductions').textContent = tl(res.totals.totalDeductions);
+      }
+
+      function renderChart(res, baselineRes) {
+        const svg = document.getElementById('monthlyBarChart');
+        const tooltip = document.getElementById('chartTooltip');
+        const legendOld = document.getElementById('legendOldNet');
+        const legendAllow = document.getElementById('legendAllowance');
+
+        const isCompareBars = !!baselineRes && baselineRes.totals.gross > 0;
+        legendOld.classList.toggle('hidden', !isCompareBars);
+        legendAllow.classList.toggle('hidden', !res.hasAllowances);
+
+        const W = 640;
+        const H = 220;
+        const padLeft = 8;
+        const padRight = 8;
+        const padTop = 24;
+        const padBottom = 26;
+        const chartW = W - padLeft - padRight;
+        const chartH = H - padTop - padBottom;
+
+        const allNets = res.months.map(m => m.totalNet).concat(isCompareBars ? baselineRes.months.map(m => m.totalNet) : []);
         const hasAnyBar = allNets.some(v => v > 0);
         const maxVal = Math.max(...allNets, 1000) * 1.12;
         const barSlot = chartW / 12;
 
         let html = '';
 
-        // Subtle horizontal grid lines
+        // Grid lines
         for (let i = 0; i <= 3; i++) {
           const y = padTop + (chartH / 3) * i;
           html += `<line x1="${padLeft}" y1="${y}" x2="${W - padRight}" y2="${y}" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1" />`;
@@ -1122,9 +1539,765 @@
           return;
         }
 
-        // Bars
-// ... existing code ... -->
-        // Mode 1 Inputs
+        // Render Bars
+        res.months.forEach((m, idx) => {
+          const slotX = padLeft + idx * barSlot;
+          const centerX = slotX + barSlot / 2;
+          const color = getBracketColorHex(m.topRate);
+
+          if (isCompareBars) {
+            const oldM = baselineRes.months[idx];
+            const bw = Math.min(18, barSlot * 0.36);
+            const oldH = Math.max(2, (oldM.totalNet / maxVal) * chartH);
+            const oldY = padTop + chartH - oldH;
+            html += `<rect x="${centerX - bw - 1.5}" y="${oldY}" width="${bw}" height="${oldH}" rx="4" fill="#94a3b8" opacity="0.65" />`;
+
+            const payH = (m.net / maxVal) * chartH;
+            const allowH = (m.allowance / maxVal) * chartH;
+            const totH = Math.max(2, payH + allowH);
+            const topY = padTop + chartH - totH;
+
+            if (allowH > 0.5) {
+              html += `<rect x="${centerX + 1.5}" y="${padTop + chartH - payH}" width="${bw}" height="${Math.max(1, payH)}" rx="3" fill="${color}" />`;
+              html += `<rect x="${centerX + 1.5}" y="${topY}" width="${bw}" height="${allowH}" rx="3" fill="#2dd4bf" />`;
+            } else {
+              html += `<rect x="${centerX + 1.5}" y="${topY}" width="${bw}" height="${totH}" rx="4" fill="${color}" />`;
+            }
+          } else {
+            const bw = Math.min(30, barSlot * 0.62);
+            const bx = centerX - bw / 2;
+            const payH = (m.net / maxVal) * chartH;
+            const allowH = (m.allowance / maxVal) * chartH;
+            const totH = Math.max(2, payH + allowH);
+            const topY = padTop + chartH - totH;
+
+            if (allowH > 0.5) {
+              html += `<rect x="${bx}" y="${padTop + chartH - payH}" width="${bw}" height="${Math.max(1, payH)}" rx="4" fill="${color}" />`;
+              html += `<rect x="${bx}" y="${topY}" width="${bw}" height="${allowH}" rx="4" fill="#2dd4bf" />`;
+            } else {
+              html += `<rect x="${bx}" y="${topY}" width="${bw}" height="${totH}" rx="5" fill="${color}" />`;
+            }
+          }
+
+          // Month Label
+          html += `<text x="${centerX}" y="${H - 8}" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-medium">${m.monthShort}</text>`;
+
+          // Transparent Hit Target for hover/tap
+          html += `<rect data-bar-idx="${idx}" x="${slotX}" y="${padTop}" width="${barSlot}" height="${chartH}" fill="transparent" class="cursor-pointer bar-hit" />`;
+        });
+
+        // Average Dashed Reference Line
+        const avgVal = res.hasAllowances ? res.avgCombinedNet : res.avgNet;
+        if (avgVal > 0) {
+          const avgY = padTop + chartH - (avgVal / maxVal) * chartH;
+          const avgLabel = 'Ort: ' + fmtInt.format(Math.round(avgVal)) + ' ₺';
+          html += `<line x1="${padLeft}" y1="${avgY}" x2="${W - padRight}" y2="${avgY}" stroke="currentColor" class="text-slate-800 dark:text-slate-200" stroke-width="1.5" stroke-dasharray="5 4" />`;
+          const pillW = 116;
+          const pillX = W - padRight - pillW - 2;
+          const pillY = Math.max(2, avgY - 21);
+          html += `<rect x="${pillX}" y="${pillY}" width="${pillW}" height="18" rx="6" class="fill-slate-900 dark:fill-slate-100" />`;
+          html += `<text x="${pillX + pillW / 2}" y="${pillY + 12.5}" text-anchor="middle" class="fill-white dark:fill-slate-900 text-[10px] font-bold">${avgLabel}</text>`;
+        }
+
+        svg.innerHTML = html;
+
+        // Bind hover / touch tooltips
+        const wrapper = document.getElementById('chartWrapper');
+        svg.querySelectorAll('.bar-hit').forEach(hit => {
+          const showTip = (evt) => {
+            const idx = parseInt(hit.dataset.barIdx, 10);
+            const m = res.months[idx];
+            let lines = `<div class="font-bold text-slate-100 mb-1">${m.month} 2026 <span class="text-slate-400 font-normal">(${m.bracketLabel})</span></div>`;
+            lines += `<div class="flex justify-between gap-4"><span>Bordro Neti:</span><strong class="text-emerald-400 tabular-nums">${tl(m.net)}</strong></div>`;
+            if (m.allowance > 0) {
+              lines += `<div class="flex justify-between gap-4"><span>Net Yardımlar:</span><strong class="text-teal-300 tabular-nums">+${tl(m.allowance)}</strong></div>`;
+              lines += `<div class="flex justify-between gap-4 border-t border-slate-700 mt-1 pt-1"><span>Toplam Gelir:</span><strong class="text-white tabular-nums">${tl(m.totalNet)}</strong></div>`;
+            }
+            if (isCompareBars) {
+              const oldM = baselineRes.months[idx];
+              const diff = m.totalNet - oldM.totalNet;
+              lines += `<div class="flex justify-between gap-4 border-t border-slate-700 mt-1 pt-1 text-[11px]"><span class="text-slate-400">Eski Net:</span><span class="tabular-nums">${tl(oldM.totalNet)}</span></div>`;
+              lines += `<div class="flex justify-between gap-4 text-[11px]"><span class="text-slate-400">Zam Farkı:</span><span class="text-emerald-300 font-bold tabular-nums">+${tl(diff)}</span></div>`;
+            }
+            tooltip.innerHTML = lines;
+            tooltip.classList.remove('hidden');
+
+            const rect = wrapper.getBoundingClientRect();
+            const ratioX = (idx + 0.5) / 12;
+            const tipW = tooltip.offsetWidth;
+            let left = ratioX * rect.width - tipW / 2;
+            left = Math.max(4, Math.min(rect.width - tipW - 4, left));
+            tooltip.style.left = left + 'px';
+            tooltip.style.top = '4px';
+          };
+
+          hit.addEventListener('mouseenter', showTip);
+          hit.addEventListener('touchstart', (e) => { showTip(e); }, { passive: true });
+          hit.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+        });
+      }
+
+      function renderStackedDistribution(res) {
+        const barEl = document.getElementById('stackedBar');
+        const legendEl = document.getElementById('stackedLegend');
+        const labelEl = document.getElementById('distNetPercentLabel');
+
+        const totalGross = res.totals.gross;
+        if (totalGross <= 0) {
+          labelEl.textContent = 'Net %0,0';
+          barEl.innerHTML = `<div class="w-full h-full bg-slate-200 dark:bg-slate-800"></div>`;
+          legendEl.innerHTML = `<span class="text-slate-400">Brüt maaş girildiğinde yıllık dağılım burada görünür.</span>`;
+          return;
+        }
+
+        const pNet = (res.totals.net / totalGross) * 100;
+        const pSgk = ((res.totals.sgk + res.totals.unemp) / totalGross) * 100;
+        const pGv = (res.totals.payableGv / totalGross) * 100;
+        const pStamp = (res.totals.payableStamp / totalGross) * 100;
+        const pBes = (res.totals.bes / totalGross) * 100;
+
+        labelEl.textContent = `Net %${pNet.toFixed(1).replace('.', ',')}`;
+
+        const segments = [
+          { label: 'Net Maaş', pct: pNet, color: 'bg-emerald-500', val: res.totals.net },
+          { label: 'Gelir Vergisi', pct: pGv, color: 'bg-amber-500', val: res.totals.payableGv },
+          { label: 'SGK + İşs.', pct: pSgk, color: 'bg-blue-500', val: res.totals.sgk + res.totals.unemp },
+          { label: 'Damga V.', pct: pStamp, color: 'bg-slate-400', val: res.totals.payableStamp },
+          { label: 'BES', pct: pBes, color: 'bg-violet-500', val: res.totals.bes }
+        ].filter(s => s.pct > 0.01);
+
+        barEl.innerHTML = segments
+          .map(s => `<div style="width:${s.pct.toFixed(2)}%" class="${s.color} h-full transition-all duration-300" title="${s.label}: %${s.pct.toFixed(1)}"></div>`)
+          .join('');
+
+        legendEl.innerHTML = segments
+          .map(s => `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ${s.color}"></span>${s.label}: <strong class="text-slate-700 dark:text-slate-200">%${s.pct.toFixed(1).replace('.', ',')}</strong> (${tl(s.val)})</span>`)
+          .join('');
+      }
+
+      function renderMobileCards(res) {
+        const container = document.getElementById('mobileAccordionList');
+        const hasAllow = res.hasAllowances;
+
+        container.innerHTML = res.months.map((m, idx) => {
+          const badgeCls = getBracketBadgeClass(m.topRate);
+          const displayNet = hasAllow ? m.totalNet : m.net;
+          return `
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+              <button type="button" data-acc-month="${idx}" class="month-acc-btn w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left active:bg-slate-50 dark:active:bg-slate-800/50 transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="font-bold text-sm text-slate-900 dark:text-white w-16 shrink-0">${m.month}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeCls} whitespace-nowrap">${m.bracketLabel}</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <div class="text-right tabular-nums">
+                    <div class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">${tl(displayNet)}</div>
+                    ${hasAllow ? `<div class="text-[10px] text-teal-600 dark:text-teal-400">+${tl(m.allowance)} yardım</div>` : ''}
+                  </div>
+                  <svg class="acc-chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <div class="px-4 pb-3.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs space-y-1.5 tabular-nums bg-slate-50/50 dark:bg-slate-950/40">
+                    <div class="flex justify-between"><span class="text-slate-500">Brüt Maaş</span><span class="font-semibold">${tl(m.gross)}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">SGK + İşsizlik (%15)</span><span class="text-rose-600 dark:text-rose-400">-${tl(m.sgk + m.unemp)}</span></div>
+                    ${res.disabilityEnabled ? `<div class="flex justify-between"><span class="text-teal-600 dark:text-teal-400">Engelli Matrah İndirimi</span><span class="text-teal-600 dark:text-teal-400 font-semibold">${tl(m.disabilityDeduction)}</span></div>` : ''}
+                    <div class="flex justify-between"><span class="text-slate-500">Kümülatif GV Matrahı</span><span class="font-medium">${tl(m.cumMatrah)}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Ödenecek Gelir Vergisi</span><span class="text-rose-600 dark:text-rose-400">-${tl(m.payableGv)}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Ödenecek Damga Vergisi</span><span class="text-rose-600 dark:text-rose-400">-${tl(m.payableStamp)}</span></div>
+                    ${res.besEnabled ? `<div class="flex justify-between"><span class="text-slate-500">Otomatik BES (%3)</span><span class="text-rose-600 dark:text-rose-400">-${tl(m.bes)}</span></div>` : ''}
+                    <div class="flex justify-between pt-1.5 border-t border-slate-200 dark:border-slate-800 font-bold"><span class="text-slate-700 dark:text-slate-200">Bordro Neti</span><span class="text-emerald-700 dark:text-emerald-400">${tl(m.net)}</span></div>
+                    ${hasAllow ? `<div class="flex justify-between text-teal-700 dark:text-teal-400 font-semibold"><span>Net Yardımlar (+)</span><span>+${tl(m.allowance)}</span></div>` : ''}
+                    ${hasAllow ? `<div class="flex justify-between font-extrabold text-emerald-800 dark:text-emerald-300"><span>Toplam Ele Geçen</span><span>${tl(m.totalNet)}</span></div>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.month-acc-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const content = btn.nextElementSibling;
+            const chevron = btn.querySelector('.acc-chevron');
+            const isOpen = content.classList.toggle('open');
+            chevron.classList.toggle('rotate-180', isOpen);
+          });
+        });
+      }
+
+      function renderDesktopTable(res) {
+        const showDis = res.disabilityEnabled;
+        const showBes = res.besEnabled;
+        const showAllow = res.hasAllowances;
+
+        document.getElementById('thDisCol').classList.toggle('hidden', !showDis);
+        document.getElementById('thBesCol').classList.toggle('hidden', !showBes);
+        document.getElementById('thAllowCol').classList.toggle('hidden', !showAllow);
+        document.getElementById('thTotalNetCol').classList.toggle('hidden', !showAllow);
+
+        const tbody = document.getElementById('desktopTableBody');
+        tbody.innerHTML = res.months.map(m => {
+          const badgeCls = getBracketBadgeClass(m.topRate);
+          return `
+            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+              <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">${m.month}</td>
+              <td class="py-3 px-3 text-right font-medium">${tl(m.gross)}</td>
+              <td class="py-3 px-3 text-right text-slate-600 dark:text-slate-400">${tl(m.sgk + m.unemp)}</td>
+              ${showDis ? `<td class="py-3 px-3 text-right text-teal-600 dark:text-teal-400 font-medium">${tl(m.disabilityDeduction)}</td>` : ''}
+              <td class="py-3 px-3 text-right text-slate-500 dark:text-slate-400">${tl(m.cumMatrah)}</td>
+              <td class="py-3 px-3 text-center"><span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${m.bracketLabel}</span></td>
+              <td class="py-3 px-3 text-right text-rose-600 dark:text-rose-400">${tl(m.payableGv)}</td>
+              <td class="py-3 px-3 text-right text-slate-600 dark:text-slate-400">${tl(m.payableStamp)}</td>
+              ${showBes ? `<td class="py-3 px-3 text-right text-violet-600 dark:text-violet-400">${tl(m.bes)}</td>` : ''}
+              <td class="py-3 px-4 text-right font-bold text-emerald-700 dark:text-emerald-400">${tl(m.net)}</td>
+              ${showAllow ? `<td class="py-3 px-3 text-right font-semibold text-teal-600 dark:text-teal-400">+${tl(m.allowance)}</td>` : ''}
+              ${showAllow ? `<td class="py-3 px-4 text-right font-extrabold text-emerald-800 dark:text-emerald-300">${tl(m.totalNet)}</td>` : ''}
+            </tr>
+          `;
+        }).join('');
+
+        const t = res.totals;
+        const tfoot = document.getElementById('desktopTableFoot');
+        tfoot.innerHTML = `
+          <tr>
+            <td class="py-3 px-4 text-slate-900 dark:text-white">Yıllık Toplam</td>
+            <td class="py-3 px-3 text-right">${tl(t.gross)}</td>
+            <td class="py-3 px-3 text-right">${tl(t.sgk + t.unemp)}</td>
+            ${showDis ? `<td class="py-3 px-3 text-right text-teal-600 dark:text-teal-400">${tl(t.disabilityDeduction)}</td>` : ''}
+            <td class="py-3 px-3 text-right text-slate-400">—</td>
+            <td class="py-3 px-3 text-center text-slate-400">—</td>
+            <td class="py-3 px-3 text-right text-rose-600 dark:text-rose-400">${tl(t.payableGv)}</td>
+            <td class="py-3 px-3 text-right">${tl(t.payableStamp)}</td>
+            ${showBes ? `<td class="py-3 px-3 text-right text-violet-600 dark:text-violet-400">${tl(t.bes)}</td>` : ''}
+            <td class="py-3 px-4 text-right text-emerald-700 dark:text-emerald-400">${tl(t.net)}</td>
+            ${showAllow ? `<td class="py-3 px-3 text-right text-teal-600 dark:text-teal-400">+${tl(t.allowance)}</td>` : ''}
+            ${showAllow ? `<td class="py-3 px-4 text-right text-emerald-800 dark:text-emerald-300">${tl(t.combinedNet)}</td>` : ''}
+          </tr>
+          <tr class="text-slate-600 dark:text-slate-300 bg-slate-100/60 dark:bg-slate-800/80">
+            <td class="py-2.5 px-4">Aylık Ortalama</td>
+            <td class="py-2.5 px-3 text-right">${tl(t.gross / 12)}</td>
+            <td class="py-2.5 px-3 text-right">${tl((t.sgk + t.unemp) / 12)}</td>
+            ${showDis ? `<td class="py-2.5 px-3 text-right text-teal-600 dark:text-teal-400">${tl(t.disabilityDeduction / 12)}</td>` : ''}
+            <td class="py-2.5 px-3 text-right text-slate-400">—</td>
+            <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+            <td class="py-2.5 px-3 text-right text-rose-600 dark:text-rose-400">${tl(t.payableGv / 12)}</td>
+            <td class="py-2.5 px-3 text-right">${tl(t.payableStamp / 12)}</td>
+            ${showBes ? `<td class="py-2.5 px-3 text-right text-violet-600 dark:text-violet-400">${tl(t.bes / 12)}</td>` : ''}
+            <td class="py-2.5 px-4 text-right text-emerald-700 dark:text-emerald-400">${tl(res.avgNet)}</td>
+            ${showAllow ? `<td class="py-2.5 px-3 text-right text-teal-600 dark:text-teal-400">+${tl(res.avgAllowance)}</td>` : ''}
+            ${showAllow ? `<td class="py-2.5 px-4 text-right text-emerald-800 dark:text-emerald-300">${tl(res.avgCombinedNet)}</td>` : ''}
+          </tr>
+        `;
+      }
+
+      function renderEmployerCost(res) {
+        const totalEmployerSgk = res.months.reduce((acc, m) => acc + m.sgkBase * employerRate, 0);
+        const totalCost = res.totals.gross + totalEmployerSgk;
+        const avgCost = totalCost / 12;
+
+        document.getElementById('employerQuickAvg').textContent = tl(avgCost) + '/ay';
+        document.getElementById('empAvgCost').textContent = tl(avgCost);
+        document.getElementById('empTotalCost').textContent = tl(totalCost);
+        document.getElementById('empTotalSgk').textContent = tl(totalEmployerSgk);
+
+        const allowRow = document.getElementById('empAllowancesRow');
+        if (res.hasAllowances) {
+          allowRow.classList.remove('hidden');
+          document.getElementById('empGrandTotal').textContent = tl(totalCost + res.totals.allowance);
+          document.getElementById('empAllowancesSub').textContent = `(Yıllık Yardım: ${tl(res.totals.allowance)})`;
+        } else {
+          allowRow.classList.add('hidden');
+        }
+      }
+
+      function renderDisabilitySummary(grossArr, besEnabled, disInfo, allowancesArr) {
+        const badgeEl = document.getElementById('disabilityDegreeBadge');
+        if (disInfo.degree === 0) {
+          badgeEl.textContent = '%40 ve üzeri engellilik oranında vergi indirimi uygulanır.';
+          document.getElementById('disMonthlyGain').textContent = '+0,00 ₺';
+          document.getElementById('disYearlyGain').textContent = '+0,00 ₺';
+          return;
+        }
+        badgeEl.textContent = `${disInfo.degree}. Derece Engellilik İndirimi (${fmtInt.format(disInfo.deduction)} TL/ay matrah indirimi)`;
+
+        const withDis = calculateAnnualPayroll(grossArr, { bes: besEnabled, disabilityDeduction: disInfo.deduction, allowancesArr });
+        const withoutDis = calculateAnnualPayroll(grossArr, { bes: besEnabled, disabilityDeduction: 0, allowancesArr });
+        const yearlyGain = Math.max(0, withDis.totals.net - withoutDis.totals.net);
+        document.getElementById('disMonthlyGain').textContent = '+' + tl(yearlyGain / 12);
+        document.getElementById('disYearlyGain').textContent = '+' + tl(yearlyGain);
+      }
+
+      function renderAllowanceSummary(monthlyAllowance) {
+        const badge = document.getElementById('allowanceHeaderBadge');
+        if (monthlyAllowance > 0) {
+          badge.classList.remove('hidden');
+          badge.textContent = `+${fmtInt.format(Math.round(monthlyAllowance))} ₺ / ay`;
+        } else {
+          badge.classList.add('hidden');
+        }
+        document.getElementById('allowanceMonthlyTotal').textContent = tl(monthlyAllowance);
+        document.getElementById('allowanceYearlyTotal').textContent = tl(monthlyAllowance * 12);
+      }
+
+      function renderCompareMode() {
+        const grossA = parseTurkishNumber(document.getElementById('cmpGrossA').value);
+        const countA = parseInt(document.getElementById('cmpCountA').value, 10) || 12;
+        const bonusA = parseTurkishNumber(document.getElementById('cmpBonusA').value);
+        const allowA = parseTurkishNumber(document.getElementById('cmpAllowA').value);
+        const besA = document.getElementById('cmpBesA').checked;
+
+        const grossB = parseTurkishNumber(document.getElementById('cmpGrossB').value);
+        const countB = parseInt(document.getElementById('cmpCountB').value, 10) || 12;
+        const bonusB = parseTurkishNumber(document.getElementById('cmpBonusB').value);
+        const allowB = parseTurkishNumber(document.getElementById('cmpAllowB').value);
+        const besB = document.getElementById('cmpBesB').checked;
+
+        const arrA = buildMonthlyGrossArray(grossA, countA, false, null);
+        if (bonusA > 0) arrA[11] += bonusA;
+        const arrB = buildMonthlyGrossArray(grossB, countB, false, null);
+        if (bonusB > 0) arrB[11] += bonusB;
+
+        const resA = calculateAnnualPayroll(arrA, { bes: besA, monthlyAllowance: allowA });
+        const resB = calculateAnnualPayroll(arrB, { bes: besB, monthlyAllowance: allowB });
+
+        const banner = document.getElementById('cmpWinnerBanner');
+        const diffYear = resB.totals.combinedNet - resA.totals.combinedNet;
+        const diffMonth = diffYear / 12;
+
+        if (resA.totals.combinedNet === 0 && resB.totals.combinedNet === 0) {
+          banner.innerHTML = `
+            <div class="text-sm font-bold">Teklif Karşılaştırmaya Hazır</div>
+            <p class="text-xs text-emerald-100 mt-1">İki teklifin aylık brüt maaşlarını ve varsa ek prim/yardımlarını girerek yıllık net kazanç farkını anında görebilirsiniz.</p>
+          `;
+        } else if (Math.abs(diffYear) < 1) {
+          banner.innerHTML = `
+            <div class="text-base font-extrabold">İki Teklif Yıllık Nette Eşit</div>
+            <p class="text-xs text-emerald-100 mt-1">Teklif A ve Teklif B yıllık toplam ele geçen gelir açısından başa baş geliyor.</p>
+          `;
+        } else {
+          const winner = diffYear > 0 ? 'Teklif B' : 'Teklif A';
+          const absYear = Math.abs(diffYear);
+          const absMonth = Math.abs(diffMonth);
+          const baseMin = Math.min(resA.totals.combinedNet, resB.totals.combinedNet);
+          const pct = baseMin > 0 ? ` (+%${((absYear / baseMin) * 100).toFixed(1).replace('.', ',')})` : '';
+          banner.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs uppercase tracking-wider font-semibold text-emerald-100">Daha Avantajlı Teklif</span>
+                <div class="text-xl sm:text-2xl font-extrabold mt-0.5">${winner} Önde${pct}</div>
+              </div>
+              <div class="sm:text-right tabular-nums">
+                <div class="text-lg font-extrabold">+${tl(absMonth)} / ay</div>
+                <div class="text-xs text-emerald-100">Yıllık +${tl(absYear)} net fark</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const rows = [
+          { label: 'Yıllık Toplam Brüt', a: resA.totals.gross, b: resB.totals.gross },
+          { label: 'Yıllık Bordro Neti', a: resA.totals.net, b: resB.totals.net },
+          { label: 'Yıllık Net Yardımlar', a: resA.totals.allowance, b: resB.totals.allowance },
+          { label: 'Yıllık Toplam Ele Geçen', a: resA.totals.combinedNet, b: resB.totals.combinedNet, highlight: true },
+          { label: 'Aylık Ortalama Ele Geçen', a: resA.avgCombinedNet, b: resB.avgCombinedNet, highlight: true },
+          { label: 'Yıllık Toplam Vergi + Kesinti', a: resA.totals.totalDeductions, b: resB.totals.totalDeductions, inverse: true }
+        ];
+
+        document.getElementById('cmpTableBody').innerHTML = rows.map(r => {
+          const diff = r.b - r.a;
+          const sign = diff > 0.005 ? '+' : '';
+          let diffColor = 'text-slate-500';
+          if (Math.abs(diff) >= 0.01) {
+            const good = r.inverse ? diff < 0 : diff > 0;
+            diffColor = good ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-rose-600 dark:text-rose-400 font-bold';
+          }
+          return `
+            <tr class="${r.highlight ? 'bg-slate-50/80 dark:bg-slate-800/40 font-bold' : ''}">
+              <td class="py-3 px-4 text-slate-700 dark:text-slate-200">${r.label}</td>
+              <td class="py-3 px-4 text-right">${tl(r.a)}</td>
+              <td class="py-3 px-4 text-right">${tl(r.b)}</td>
+              <td class="py-3 px-4 text-right ${diffColor}">${sign}${tl(diff)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // =========================================================================
+      // 7. MASTER RECALCULATE ORCHESTRATOR
+      // =========================================================================
+      function recalculate() {
+        try {
+          if (currentMode === 'compare') {
+            renderCompareMode();
+            return;
+          }
+
+          const disInfo = getDisabilityInfo();
+          const monthlyAllowance = getAllowancesTotal();
+          renderAllowanceSummary(monthlyAllowance);
+
+          let grossArr = Array(12).fill(0);
+          let allowancesArr = Array(12).fill(monthlyAllowance);
+          let besEnabled = false;
+          let baselineRes = null;
+
+          if (currentMode === 'grossToNet') {
+            const baseGross = parseTurkishNumber(document.getElementById('inputGrossSalary').value);
+            const salaryCount = parseInt(document.getElementById('selectSalaryCountGross').value, 10) || 12;
+            besEnabled = document.getElementById('toggleBesGross').checked;
+
+            const raiseEnabled = document.getElementById('toggleRaiseSim').checked;
+            const raisePercent = Math.max(0, parseFloat(document.getElementById('inputRaisePercent').value) || 0);
+            const raiseStartMonth = parseInt(document.getElementById('selectRaiseStartMonth').value, 10) || 0;
+            const applyToAllowances = document.getElementById('toggleRaiseAllowances').checked;
+
+            const raiseOpts = raiseEnabled
+              ? { enabled: true, percent: raisePercent, startMonth: raiseStartMonth, applyToAllowances }
+              : null;
+
+            grossArr = buildMonthlyGrossArray(baseGross, salaryCount, true, raiseOpts);
+            allowancesArr = buildMonthlyAllowanceArray(monthlyAllowance, raiseOpts);
+
+            const res = calculateAnnualPayroll(grossArr, {
+              bes: besEnabled,
+              disabilityDeduction: disInfo.deduction,
+              allowancesArr
+            });
+
+            if (raiseEnabled) {
+              const baseGrossArr = buildMonthlyGrossArray(baseGross, salaryCount, true, null);
+              const baseAllowArr = Array(12).fill(monthlyAllowance);
+              baselineRes = calculateAnnualPayroll(baseGrossArr, {
+                bes: besEnabled,
+                disabilityDeduction: disInfo.deduction,
+                allowancesArr: baseAllowArr
+              });
+
+              const raisedSingleGross = baseGross * (1 + raisePercent / 100);
+              const grossDiff = raisedSingleGross - baseGross;
+              const oldAvg = res.hasAllowances || baselineRes.hasAllowances ? baselineRes.avgCombinedNet : baselineRes.avgNet;
+              const newAvg = res.hasAllowances || baselineRes.hasAllowances ? res.avgCombinedNet : res.avgNet;
+              const netDiff = newAvg - oldAvg;
+              const realNetPct = oldAvg > 0 ? (netDiff / oldAvg) * 100 : 0;
+
+              document.getElementById('raiseOldGross').textContent = tl(baseGross);
+              document.getElementById('raiseNewGross').textContent = tl(raisedSingleGross);
+              document.getElementById('raiseDiffGross').textContent = `+${tl(grossDiff)} brüt artış`;
+
+              document.getElementById('raiseOldNet').textContent = tl(oldAvg);
+              document.getElementById('raiseNewNet').textContent = tl(newAvg);
+              document.getElementById('raiseDiffNet').textContent = `+${tl(netDiff)} aylık ort. net artış`;
+
+              const highlightEl = document.getElementById('raiseRealNetHighlight');
+              if (baseGross <= 0) {
+                highlightEl.textContent = 'Zam etkisini görmek için yukarıdan mevcut brüt maaşınızı girin.';
+              } else {
+                const startText = raiseStartMonth === 0 ? 'Ocak ayından itibaren' : `${MONTHS[raiseStartMonth]} ara zammı olarak`;
+                highlightEl.innerHTML = `${startText} <strong>%${raisePercent.toFixed(1).replace('.', ',')}</strong> brüt zam yapıldığında, vergi dilimi etkisiyle yıllık ortalama net artışınız <strong>%${realNetPct.toFixed(1).replace('.', ',')}</strong> (yıllık toplam <strong>+${tl(netDiff * 12)}</strong>) olur.`;
+              }
+            }
+
+            lastResult = res;
+            lastBaselineResult = baselineRes;
+          } else if (currentMode === 'netToGross') {
+            const targetTotalNet = parseTurkishNumber(document.getElementById('inputTargetNet').value);
+            besEnabled = document.getElementById('toggleBesNet').checked;
+            const salaryCount = parseInt(document.getElementById('selectSalaryCountNet').value, 10) || 12;
+
+            const targetPayrollNet = Math.max(0, targetTotalNet - monthlyAllowance);
+            const solverOpts = { bes: besEnabled, disabilityDeduction: disInfo.deduction };
+
+            if (netSubMode === 'avg') {
+              const solvedBaseGross = solveGrossForAverageNet(targetPayrollNet, salaryCount, solverOpts);
+              grossArr = buildMonthlyGrossArray(solvedBaseGross, salaryCount, false, null);
+
+              document.getElementById('solvedGrossLabel').textContent = salaryCount === 12
+                ? 'Gereken Sabit Aylık Brüt Maaş'
+                : `Gereken Aylık Brüt Maaş (${salaryCount} Maaş)`;
+              document.getElementById('solvedGrossValue').textContent = tl(solvedBaseGross);
+              const totalGross = grossArr.reduce((a, b) => a + b, 0);
+              document.getElementById('solvedGrossSub').textContent = `Yıllık Toplam Brüt: ${tl(totalGross)}`;
+            } else {
+              grossArr = solveGrossArrayForFixedNet(targetPayrollNet, solverOpts);
+              const totalGross = grossArr.reduce((a, b) => a + b, 0);
+              document.getElementById('solvedGrossLabel').textContent = 'Aylık Ortalama Brüt (Her Ay Sabit Net)';
+              document.getElementById('solvedGrossValue').textContent = tl(totalGross / 12);
+              document.getElementById('solvedGrossSub').textContent = grossArr[0] > 0
+                ? `Ocak: ${tl(grossArr[0])} → Aralık: ${tl(grossArr[11])}`
+                : 'Yıllık Toplam Brüt: 0,00 ₺';
+            }
+
+            lastResult = calculateAnnualPayroll(grossArr, {
+              bes: besEnabled,
+              disabilityDeduction: disInfo.deduction,
+              allowancesArr
+            });
+            lastBaselineResult = null;
+          }
+
+          renderDisabilitySummary(grossArr, besEnabled, disInfo, allowancesArr);
+          renderKPIs(lastResult);
+          renderChart(lastResult, lastBaselineResult);
+          renderStackedDistribution(lastResult);
+          renderMobileCards(lastResult);
+          renderDesktopTable(lastResult);
+          renderEmployerCost(lastResult);
+        } catch (err) {
+          console.error('Hesaplama hatası:', err);
+        }
+      }
+
+      // =========================================================================
+      // 8. DYNAMIC UI BUILDERS (CUSTOM MONTHS & CUSTOM ALLOWANCES)
+      // =========================================================================
+      function buildCustomMonthsGrid() {
+        const grid = document.getElementById('customMonthsGrid');
+        grid.innerHTML = MONTHS.map((m, idx) => `
+          <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 space-y-1.5">
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-300">${m}</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div>
+                <label class="block text-[10px] text-slate-500">Ek Prim (Brüt)</label>
+                <input data-cm-type="bonus" data-cm-idx="${idx}" type="text" inputmode="decimal" placeholder="0"
+                  class="cm-input w-full h-8 px-2 text-xs font-semibold tabular-nums rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-500">Yeni Brüt (Ops.)</label>
+                <input data-cm-type="overrideGross" data-cm-idx="${idx}" type="text" inputmode="decimal" placeholder="Baz"
+                  class="cm-input w-full h-8 px-2 text-xs font-semibold tabular-nums rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.cm-input').forEach(inp => {
+          attachSmartNumberInput(inp, (val) => {
+            const idx = parseInt(inp.dataset.cmIdx, 10);
+            const type = inp.dataset.cmType;
+            customMonths[idx][type] = val;
+            const anyActive = customMonths.some(c => c.bonus > 0 || c.overrideGross > 0);
+            document.getElementById('badgeCustomMonths').classList.toggle('hidden', !anyActive);
+            recalculate();
+          });
+        });
+      }
+
+      function renderCustomAllowancesList() {
+        const list = document.getElementById('customAllowancesList');
+        list.innerHTML = customAllowances.map(item => `
+          <div class="flex items-center gap-2">
+            <input data-ca-name="${item.id}" type="text" value="${item.name.replace(/"/g, '&quot;')}" placeholder="Yardım adı (ör. İnternet, Yakıt)"
+              class="flex-1 h-10 px-3 text-xs sm:text-sm font-medium rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <div class="relative w-32 shrink-0">
+              <input data-ca-amount="${item.id}" type="text" inputmode="decimal" value="${item.amount > 0 ? formatInputDisplay(item.amount) : ''}" placeholder="0"
+                class="w-full h-10 pl-3 pr-7 text-xs sm:text-sm font-bold tabular-nums rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">₺</span>
+            </div>
+            <button data-ca-del="${item.id}" type="button" aria-label="Sil"
+              class="w-10 h-10 rounded-xl border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center shrink-0 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-ca-name]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const id = parseInt(inp.dataset.caName, 10);
+            const item = customAllowances.find(x => x.id === id);
+            if (item) item.name = inp.value;
+          });
+        });
+
+        list.querySelectorAll('[data-ca-amount]').forEach(inp => {
+          attachSmartNumberInput(inp, (val) => {
+            const id = parseInt(inp.dataset.caAmount, 10);
+            const item = customAllowances.find(x => x.id === id);
+            if (item) {
+              item.amount = val;
+              recalculate();
+            }
+          });
+        });
+
+        list.querySelectorAll('[data-ca-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = parseInt(btn.dataset.caDel, 10);
+            customAllowances = customAllowances.filter(x => x.id !== id);
+            renderCustomAllowancesList();
+            recalculate();
+          });
+        });
+      }
+
+      // =========================================================================
+      // 9. EXPORT (COPY SUMMARY & CSV DOWNLOAD)
+      // =========================================================================
+      function copySummaryToClipboard() {
+        if (!lastResult || (lastResult.totals.gross <= 0 && !lastResult.hasAllowances)) {
+          showToast('Önce bir maaş tutarı girin.');
+          return;
+        }
+        const r = lastResult;
+        const lines = [
+          'MaaşMatik 2026 — Bordro Özeti',
+          '--------------------------------',
+          `Yıllık Toplam Brüt: ${tl(r.totals.gross)}`,
+          `Aylık Ortalama Bordro Neti: ${tl(r.avgNet)}`,
+          ...(r.hasAllowances ? [
+            `Aylık Ortalama Net Yardım: ${tl(r.avgAllowance)}`,
+            `Aylık Ortalama Toplam Gelir: ${tl(r.avgCombinedNet)}`
+          ] : []),
+          `Yıllık Toplam Ele Geçen: ${tl(r.hasAllowances ? r.totals.combinedNet : r.totals.net)}`,
+          `En Yüksek (${r.max.month}): ${tl(r.max.net)}`,
+          `En Düşük (${r.min.month}): ${tl(r.min.net)}`,
+          '--------------------------------',
+          ...r.months.map(m => `${m.month.padEnd(8, ' ')} | ${m.bracketLabel.padEnd(10, ' ')} | Net: ${tl(r.hasAllowances ? m.totalNet : m.net)}`)
+        ];
+        const text = lines.join('\n');
+
+        // Use reliable textarea + execCommand copy for iframe compatibility
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Bordro özeti panoya kopyalandı!');
+        } catch (err) {
+          showToast('Kopyalama desteklenmiyor.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function downloadCsv() {
+        if (!lastResult || (lastResult.totals.gross <= 0 && !lastResult.hasAllowances)) {
+          showToast('İndirmek için önce bir maaş tutarı girin.');
+          return;
+        }
+        const r = lastResult;
+        const headers = [
+          'Ay', 'Brüt Maaş', 'SGK İşçi', 'İşsizlik İşçi', 'Engelli İndirimi',
+          'Kümülatif Matrah', 'Vergi Dilimi', 'Ödenecek GV', 'Damga Vergisi',
+          'BES', 'Bordro Neti', 'Net Yardımlar', 'Toplam Ele Geçen'
+        ];
+        const n = (v) => v.toFixed(2).replace('.', ',');
+        const csvRows = [
+          headers.join(';'),
+          ...r.months.map(m => [
+            m.month, n(m.gross), n(m.sgk), n(m.unemp), n(m.disabilityDeduction),
+            n(m.cumMatrah), m.bracketLabel, n(m.payableGv), n(m.payableStamp),
+            n(m.bes), n(m.net), n(m.allowance), n(m.totalNet)
+          ].join(';')),
+          [
+            'YILLIK TOPLAM', n(r.totals.gross), n(r.totals.sgk), n(r.totals.unemp),
+            n(r.totals.disabilityDeduction), '', '', n(r.totals.payableGv),
+            n(r.totals.payableStamp), n(r.totals.bes), n(r.totals.net),
+            n(r.totals.allowance), n(r.totals.combinedNet)
+          ].join(';')
+        ];
+
+        const blob = new Blob(['\uFEFF' + csvRows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'MaasMatik_2026_Bordro.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Excel (CSV) dosyası indirildi!');
+      }
+
+      // =========================================================================
+      // 10. THEME & SETTINGS MODAL
+      // =========================================================================
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('iconSun').classList.toggle('hidden', !isDark);
+        document.getElementById('iconMoon').classList.toggle('hidden', isDark);
+        try {
+          localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(STORAGE_KEY_THEME);
+        } catch (err) {
+          saved = null;
+        }
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(saved ? saved === 'dark' : prefersDark);
+      }
+
+      function populateSettingsModal() {
+        document.getElementById('paramMinWage').value = params.minWageGross;
+        document.getElementById('paramSgkCeiling').value = params.sgkCeiling;
+        document.getElementById('paramBracket1').value = params.brackets[0].limit;
+        document.getElementById('paramBracket2').value = params.brackets[1].limit;
+        document.getElementById('paramBracket3').value = params.brackets[2].limit;
+        document.getElementById('paramBracket4').value = params.brackets[3].limit;
+        document.getElementById('paramDis3').value = params.disability[3];
+        document.getElementById('paramDis2').value = params.disability[2];
+        document.getElementById('paramDis1').value = params.disability[1];
+      }
+
+      function openSettingsModal() {
+        populateSettingsModal();
+        const modal = document.getElementById('settingsModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeSettingsModal() {
+        const modal = document.getElementById('settingsModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // =========================================================================
+      // 11. EVENT BINDINGS & INITIALIZATION
+      // =========================================================================
+      function bindEvents() {
+        // Theme Toggle
+        document.getElementById('btnThemeToggle').addEventListener('click', () => {
+          applyTheme(!document.documentElement.classList.contains('dark'));
+        });
+
+        // Mode Tabs
+        document.querySelectorAll('.mode-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            currentMode = tab.dataset.mode;
+            document.querySelectorAll('.mode-tab').forEach(t => {
+              const active = t.dataset.mode === currentMode;
+              t.setAttribute('aria-selected', String(active));
+              t.className = active
+                ? 'mode-tab min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
+                : 'mode-tab min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
+            });
+
+            document.getElementById('panelGrossToNet').classList.toggle('hidden', currentMode !== 'grossToNet');
+            document.getElementById('panelNetToGross').classList.toggle('hidden', currentMode !== 'netToGross');
+            document.getElementById('panelDisability').classList.toggle('hidden', currentMode === 'compare');
+            document.getElementById('panelAllowances').classList.toggle('hidden', currentMode === 'compare');
+            document.getElementById('resultsContainer').classList.toggle('hidden', currentMode === 'compare');
+            document.getElementById('panelCompare').classList.toggle('hidden', currentMode !== 'compare');
+            recalculate();
+          });
+        });
+
+        // Mode 1: Gross to Net
         const syncGrossPresetChips = (val) => {
           document.querySelectorAll('.preset-gross').forEach(b => {
             const active = val > 0 && parseFloat(b.dataset.grossPreset) === val;
@@ -1149,8 +2322,89 @@
             recalculate();
           });
         });
-// ... existing code ... -->
-        // Mode 2 Inputs
+
+        // Raise Simulator
+        document.getElementById('toggleRaiseSim').addEventListener('change', (e) => {
+          document.getElementById('raiseSimAccordion').classList.toggle('open', e.target.checked);
+          recalculate();
+        });
+
+        const syncRaisePresetChips = (pct) => {
+          document.querySelectorAll('.preset-raise').forEach(b => {
+            const active = parseFloat(b.dataset.raisePreset) === pct;
+            b.className = active
+              ? 'preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 ring-1 ring-indigo-200 dark:ring-indigo-800 transition tabular-nums'
+              : 'preset-raise px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 transition tabular-nums';
+          });
+        };
+
+        document.getElementById('inputRaisePercent').addEventListener('input', (e) => {
+          syncRaisePresetChips(parseFloat(e.target.value));
+          recalculate();
+        });
+        document.getElementById('selectRaiseStartMonth').addEventListener('change', recalculate);
+        document.getElementById('toggleRaiseAllowances').addEventListener('change', recalculate);
+
+        document.querySelectorAll('.preset-raise').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pct = parseFloat(btn.dataset.raisePreset);
+            document.getElementById('inputRaisePercent').value = pct;
+            syncRaisePresetChips(pct);
+            recalculate();
+          });
+        });
+
+        document.getElementById('btnApplyRaisedGross').addEventListener('click', () => {
+          const baseGross = parseTurkishNumber(document.getElementById('inputGrossSalary').value);
+          if (baseGross <= 0) {
+            showToast('Önce mevcut brüt maaşınızı girin.');
+            return;
+          }
+          const pct = Math.max(0, parseFloat(document.getElementById('inputRaisePercent').value) || 0);
+          const newGross = Math.round(baseGross * (1 + pct / 100) * 100) / 100;
+          document.getElementById('inputGrossSalary').value = formatInputDisplay(newGross);
+          syncGrossPresetChips(newGross);
+          document.getElementById('toggleRaiseSim').checked = false;
+          document.getElementById('raiseSimAccordion').classList.remove('open');
+          recalculate();
+          showToast(`Yeni baz brüt maaş: ${tl(newGross)}`);
+        });
+
+        // Custom Months Accordion
+        document.getElementById('btnToggleCustomMonths').addEventListener('click', () => {
+          const acc = document.getElementById('customMonthsAccordion');
+          const chev = document.getElementById('chevronCustomMonths');
+          const open = acc.classList.toggle('open');
+          chev.classList.toggle('rotate-180', open);
+        });
+
+        document.getElementById('btnClearCustomMonths').addEventListener('click', () => {
+          customMonths.forEach(c => { c.bonus = 0; c.overrideGross = 0; });
+          document.querySelectorAll('.cm-input').forEach(i => { i.value = ''; });
+          document.getElementById('badgeCustomMonths').classList.add('hidden');
+          recalculate();
+          showToast('Aylık özel eklemeler temizlendi.');
+        });
+
+        // Mode 2: Net to Gross
+        document.querySelectorAll('.net-submode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            netSubMode = btn.dataset.netSubmode;
+            document.querySelectorAll('.net-submode-btn').forEach(b => {
+              const active = b.dataset.netSubmode === netSubMode;
+              b.className = active
+                ? 'net-submode-btn min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition'
+                : 'net-submode-btn min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition';
+            });
+            document.getElementById('labelTargetNet').textContent = netSubMode === 'avg'
+              ? 'Hedef Aylık Ortalama Net Maaş (TL)'
+              : 'Her Ay Sabit Ele Geçen Net Maaş (TL)';
+            document.getElementById('wrapSalaryCountNet').classList.toggle('opacity-50', netSubMode === 'fixed');
+            document.getElementById('selectSalaryCountNet').disabled = netSubMode === 'fixed';
+            recalculate();
+          });
+        });
+
         const syncNetPresetChips = (val) => {
           document.querySelectorAll('.preset-net').forEach(b => {
             const active = val > 0 && parseFloat(b.dataset.netPreset) === val;
@@ -1166,7 +2420,7 @@
         });
         document.getElementById('toggleBesNet').addEventListener('change', recalculate);
         document.getElementById('selectSalaryCountNet').addEventListener('change', recalculate);
-// ... existing code ... -->
+
         document.querySelectorAll('.preset-net').forEach(btn => {
           btn.addEventListener('click', () => {
             const val = parseFloat(btn.dataset.netPreset);
@@ -1175,4 +2429,154 @@
             recalculate();
           });
         });
-// ... existing code ... -->
+
+        // Disability Tax Deduction
+        document.getElementById('toggleDisability').addEventListener('change', (e) => {
+          document.getElementById('disabilityAccordion').classList.toggle('open', e.target.checked);
+          recalculate();
+        });
+
+        const setDisabilityRate = (rate) => {
+          const clamped = Math.max(0, Math.min(100, parseInt(rate, 10) || 0));
+          document.getElementById('inputDisabilityRate').value = clamped;
+          document.getElementById('sliderDisabilityRate').value = clamped;
+          recalculate();
+        };
+
+        document.getElementById('inputDisabilityRate').addEventListener('input', (e) => {
+          document.getElementById('sliderDisabilityRate').value = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0));
+          recalculate();
+        });
+        document.getElementById('sliderDisabilityRate').addEventListener('input', (e) => {
+          document.getElementById('inputDisabilityRate').value = e.target.value;
+          recalculate();
+        });
+        document.querySelectorAll('.preset-dis').forEach(btn => {
+          btn.addEventListener('click', () => setDisabilityRate(btn.dataset.disPreset));
+        });
+
+        // Allowances Module
+        document.getElementById('toggleAllowances').addEventListener('change', (e) => {
+          document.getElementById('allowancesAccordion').classList.toggle('open', e.target.checked);
+          recalculate();
+        });
+
+        attachSmartNumberInput(document.getElementById('inputAllowanceMeal'), recalculate);
+        attachSmartNumberInput(document.getElementById('inputAllowanceTransport'), recalculate);
+        attachSmartNumberInput(document.getElementById('inputAllowanceHome'), recalculate);
+
+        // Mini Meal Calculator
+        const updateMealCalcBtn = () => {
+          const daily = parseFloat(document.getElementById('inputMealDaily').value) || 0;
+          const days = parseFloat(document.getElementById('inputMealDays').value) || 0;
+          document.getElementById('btnApplyMealCalc').textContent = `Uygula (${fmtInt.format(Math.round(daily * days))} ₺)`;
+        };
+
+        document.getElementById('btnToggleMealCalc').addEventListener('click', () => {
+          document.getElementById('mealCalcBox').classList.toggle('hidden');
+          updateMealCalcBtn();
+        });
+        document.getElementById('inputMealDaily').addEventListener('input', updateMealCalcBtn);
+        document.getElementById('inputMealDays').addEventListener('input', updateMealCalcBtn);
+        document.getElementById('btnApplyMealCalc').addEventListener('click', () => {
+          const daily = parseFloat(document.getElementById('inputMealDaily').value) || 0;
+          const days = parseFloat(document.getElementById('inputMealDays').value) || 0;
+          document.getElementById('inputAllowanceMeal').value = formatInputDisplay(daily * days);
+          document.getElementById('mealCalcBox').classList.add('hidden');
+          recalculate();
+        });
+
+        document.getElementById('btnAddCustomAllowance').addEventListener('click', () => {
+          customAllowances.push({ id: customAllowanceIdSeq++, name: '', amount: 0 });
+          renderCustomAllowancesList();
+        });
+
+        // Employer Cost Accordion & Incentives
+        document.getElementById('btnToggleEmployerCost').addEventListener('click', () => {
+          const acc = document.getElementById('employerAccordion');
+          const chev = document.getElementById('chevronEmployer');
+          const open = acc.classList.toggle('open');
+          chev.classList.toggle('rotate-180', open);
+        });
+
+        document.querySelectorAll('.incentive-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            employerRate = parseFloat(btn.dataset.incentive);
+            document.querySelectorAll('.incentive-btn').forEach(b => {
+              const active = parseFloat(b.dataset.incentive) === employerRate;
+              b.className = active
+                ? 'incentive-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-500 transition'
+                : 'incentive-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition';
+            });
+            if (lastResult) renderEmployerCost(lastResult);
+          });
+        });
+
+        // Mode 3: Compare Offers
+        ['cmpGrossA', 'cmpBonusA', 'cmpAllowA', 'cmpGrossB', 'cmpBonusB', 'cmpAllowB'].forEach(id => {
+          attachSmartNumberInput(document.getElementById(id), renderCompareMode);
+        });
+        ['cmpCountA', 'cmpBesA', 'cmpCountB', 'cmpBesB'].forEach(id => {
+          document.getElementById(id).addEventListener('change', renderCompareMode);
+        });
+
+        // Export Actions
+        document.getElementById('btnCopySummary').addEventListener('click', copySummaryToClipboard);
+        document.getElementById('btnDownloadCsv').addEventListener('click', downloadCsv);
+
+        // Settings Modal
+        document.getElementById('btnOpenSettings').addEventListener('click', openSettingsModal);
+        document.getElementById('btnCloseSettings').addEventListener('click', closeSettingsModal);
+        document.getElementById('settingsModal').addEventListener('click', (e) => {
+          if (e.target.id === 'settingsModal') closeSettingsModal();
+        });
+
+        document.getElementById('btnSaveParams').addEventListener('click', () => {
+          const minWage = parseFloat(document.getElementById('paramMinWage').value);
+          const sgkCeil = parseFloat(document.getElementById('paramSgkCeiling').value);
+          const b1 = parseFloat(document.getElementById('paramBracket1').value);
+          const b2 = parseFloat(document.getElementById('paramBracket2').value);
+          const b3 = parseFloat(document.getElementById('paramBracket3').value);
+          const b4 = parseFloat(document.getElementById('paramBracket4').value);
+
+          if (!(minWage > 0 && sgkCeil > 0 && b1 > 0 && b2 > b1 && b3 > b2 && b4 > b3)) {
+            showToast('Lütfen geçerli ve artan vergi dilimi sınırları girin.');
+            return;
+          }
+
+          params.minWageGross = minWage;
+          params.sgkCeiling = sgkCeil;
+          params.brackets[0].limit = b1;
+          params.brackets[1].limit = b2;
+          params.brackets[2].limit = b3;
+          params.brackets[3].limit = b4;
+          params.disability[3] = Math.max(0, parseFloat(document.getElementById('paramDis3').value) || 0);
+          params.disability[2] = Math.max(0, parseFloat(document.getElementById('paramDis2').value) || 0);
+          params.disability[1] = Math.max(0, parseFloat(document.getElementById('paramDis1').value) || 0);
+
+          saveParamsToStorage(params);
+          closeSettingsModal();
+          recalculate();
+          showToast('Parametreler güncellendi!');
+        });
+
+        document.getElementById('btnResetParams').addEventListener('click', () => {
+          params = cloneDefaultParams();
+          saveParamsToStorage(params);
+          populateSettingsModal();
+          recalculate();
+          showToast('2026 varsayılan parametrelerine dönüldü.');
+        });
+      }
+
+      // Initialize application on DOM ready
+      window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        buildCustomMonthsGrid();
+        bindEvents();
+        recalculate();
+      });
+    })();
+  </script>
+</body>
+</html>
